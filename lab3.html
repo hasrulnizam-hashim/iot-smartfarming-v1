@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 3 — Sensor kelembapan tanah · Latihan IoT Smart Farming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><button class="menu" type="button" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="dot"></span>Latihan IoT Smart Farming</a><span class="tag">Sistem Siram Pintar ESP32 · Vibe Coding 6 Jam</span></header>
+<div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html" class="on">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
+<main class=""><p class="eb">40 min · Asas+</p><h1>Lab 3 — Sensor kelembapan tanah</h1><p><strong>Objektif:</strong> membaca input analog, mengkalibrasi sensor dan menukar bacaan kepada peratus.</p>
+<p><strong>Konsep:</strong> sensor memberi voltan berubah-ubah; ESP32 menukarnya kepada nombor <strong>0–4095</strong>. Untuk sensor kapasitif: <strong>kering = nombor tinggi, basah = nombor rendah</strong>.</p>
+<p><strong>Sambungan:</strong> sensor VCC → 3V3, GND → GND, AOUT → GPIO34. OLED kekal seperti Lab 2. Rujuk diagram Lab 3 di bawah.</p>
+<figure><a href="assets/diagrams/Lab3_Sensor_OLED.png" target="_blank"><img src="assets/diagrams/Lab3_Sensor_OLED.png" alt="Wiring diagram Lab 3 — sensor tanah dan OLED" loading="lazy"></a><figcaption>Wiring diagram Lab 3 — sensor tanah dan OLED · klik untuk besarkan</figcaption></figure>
+
+<h2>Log kalibrasi</h2>
+<p>Rendam sensor <strong>hanya hingga garisan penanda</strong>. Tunggu 5 saat sebelum mencatat.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Keadaan</th>
+<th>Bacaan 1</th>
+<th>Bacaan 2</th>
+<th>Bacaan 3</th>
+<th>Purata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KERING (di udara)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>BASAH (dalam cawan air)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tanah dalam bekas (sebelum siram)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Nilai yang saya masukkan ke dalam prompt K07: KERING =  BASAH = </p>
+<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K06"><div class="card-head"><span class="badge">K06</span><h3>Lab 3 · Bacaan mentah sensor</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Baca nilai analog sensor kelembapan tanah di GPIO34 setiap 1 saat.
+Paparkan nilai mentah di OLED (tulisan besar) dan di Serial Monitor.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> nombor berubah bila sensor dipegang atau dicelup air. Catat nilai KERING dan BASAH dalam workbook.</p></div><div class="card-prompt" id="K07"><div class="card-head"><span class="badge">K07</span><h3>Lab 3 · Peratus kelembapan</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Ubah kod tadi. Nilai kering saya ialah [NILAI KERING] dan nilai basah ialah [NILAI BASAH].
+Tukar bacaan kepada peratus kelembapan 0-100% (kering = 0%, basah = 100%).
+Hadkan nilai supaya tidak kurang 0 atau lebih 100.
+Paparkan &quot;Kelembapan: 57%&quot; di OLED dan bar mendatar mengikut peratus.
+Ambil purata 10 bacaan supaya nilai tidak melompat-lompat.
+Tambah label KERING (&lt;30%), SEDERHANA (30-60%) atau BASAH (&gt;60%).
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> peratus naik bila sensor dicucuk ke tanah lembap.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab3_Sensor_Tanah">simulasi Wokwi Lab 3</a>.</div><h2>Semakan</h2>
+<ul>
+<li class="task"><input type="checkbox"> Bacaan mentah dipaparkan di OLED dan Serial Monitor</li>
+<li class="task"><input type="checkbox"> Log kalibrasi lengkap</li>
+<li class="task"><input type="checkbox"> Peratus naik bila sensor dicucuk ke tanah lembap</li>
+<li class="task"><input type="checkbox"> Cabaran: label KERING / SEDERHANA / BASAH dipaparkan</li>
+</ul>
+<h2>Soalan</h2>
+<ol>
+<li>Kenapa setiap sensor perlu dikalibrasi sendiri?</li>
+<li>Kenapa kita ambil purata 10 bacaan?</li>
+</ol><nav class="pn"><a class="prev" href="lab2.html">← Lab 2 · Paparan OLED</a><a class="next" href="lab4.html">Lab 4 · Relay &amp; pam air →</a></nav>
+<footer>Bahan Latihan IoT Smart Farming · Sistem Siram Pintar ESP32 · Kemajuan semakan disimpan dalam pelayar anda sahaja.</footer></main></div>
+<script src="assets/site.js"></script></body></html>

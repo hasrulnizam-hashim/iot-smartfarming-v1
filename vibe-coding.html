@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asas vibe coding · Latihan IoT Smart Farming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><button class="menu" type="button" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="dot"></span>Latihan IoT Smart Farming</a><span class="tag">Sistem Siram Pintar ESP32 · Vibe Coding 6 Jam</span></header>
+<div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html" class="on">Asas vibe coding</a><a href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
+<main class=""><p class="eb">Kemahiran utama</p><h1>Asas vibe coding</h1><p>Vibe coding bermaksud anda menerangkan apa yang anda mahu dalam bahasa biasa, dan AI menulis kodnya. Kemahiran anda ialah <strong>memberi arahan yang jelas</strong>, <strong>menguji</strong>, dan <strong>membaiki</strong>.</p>
+<h3>Formula prompt K-S-T-S</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bahagian</th>
+<th>Soalan untuk diri sendiri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K</strong>onteks</td>
+<td>Papan dan perisian apa yang saya guna?</td>
+</tr>
+<tr>
+<td><strong>S</strong>ambungan</td>
+<td>Komponen disambung ke pin mana?</td>
+</tr>
+<tr>
+<td><strong>T</strong>ugas</td>
+<td>Apa yang saya mahu berlaku?</td>
+</tr>
+<tr>
+<td><strong>S</strong>yarat</td>
+<td>Gaya kod, bahasa komen, had masa, perkara yang tidak boleh?</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Kitaran kerja</h3>
+<ol>
+<li><strong>Minta</strong> — tampal kad K01 (sekali sahaja di awal chat), kemudian kad lab.</li>
+<li><strong>Upload</strong> — salin kod ke Arduino IDE → pilih port → Upload.</li>
+<li><strong>Uji</strong> — perhati perkakasan dan Serial Monitor (115200).</li>
+<li><strong>Baiki</strong> — ada ralat? Salin <strong>mesej ralat penuh</strong> ke AI (kad D1). Jalan tetapi salah? Terangkan apa yang <strong>berlaku</strong> dan apa yang <strong>sepatutnya</strong> (kad D2).</li>
+</ol>
+<h2>Kad K01 — tampal sekali di awal setiap chat</h2><div class="card-prompt" id="K01"><div class="card-head"><span class="badge">K01</span><h3>Prompt permulaan · tampal sekali di awal chat</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Saya pelajar baru belajar IoT, tiada asas pengaturcaraan.
+Saya guna ESP32 Dev Module (cip USB CH340) dengan Arduino IDE 2.
+Sambungan tetap saya:
+- LED dalaman: GPIO2, butang BOOT: GPIO0
+- OLED SSD1306 128x64 I2C (alamat 0x3C): SDA GPIO21, SCL GPIO22
+- Sensor kelembapan tanah kapasitif: AOUT ke GPIO34
+- Modul relay 5V (HIGH trigger): IN ke GPIO26, mengawal pam air 5V
+Peraturan untuk setiap jawapan:
+1. Beri kod LENGKAP dalam satu fail .ino, sedia untuk upload.
+2. Letak komen ringkas dalam Bahasa Melayu.
+3. Senaraikan library yang perlu dipasang.
+4. Cetak status ke Serial Monitor pada 115200 baud.
+5. Terangkan kod dalam 3-5 ayat mudah selepas kod.
+Balas &quot;SEDIA&quot; jika faham.
+</code></pre></div></div>
+<h2>Kad debug</h2><div class="cards"><div class="card-prompt" id="D1"><div class="card-head"><span class="badge">D1</span><h3>Ralat compile atau upload</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Saya dapat ralat ini semasa [compile / upload]:
+[TAMPAL MESEJ RALAT PENUH DARI ARDUINO IDE]
+Baiki kod dan terangkan punca ralat dalam 2 ayat mudah.
+Beri kod lengkap yang sudah dibaiki.
+</code></pre></div>
+<p><strong>Tip:</strong> salin <strong>semua</strong> teks merah, bukan baris terakhir sahaja.</p></div><div class="card-prompt" id="D2"><div class="card-head"><span class="badge">D2</span><h3>Kod jalan, tapi hasil salah</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Kod berjaya di-upload tetapi tidak berfungsi seperti dijangka.
+Apa yang BERLAKU: [contoh: pam tidak berhenti walaupun tanah basah]
+Apa yang SEPATUTNYA: [contoh: pam berhenti bila kelembapan &gt; 60%]
+Ini output Serial Monitor saya:
+[TAMPAL BEBERAPA BARIS SERIAL MONITOR]
+Apa kemungkinan puncanya, termasuk masalah sambungan wayar? Baiki kod jika perlu.
+</code></pre></div></div><div class="card-prompt" id="D3"><div class="card-head"><span class="badge">D3</span><h3>Terangkan kod (selepas berjaya)</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Kod ini sudah berfungsi. Terangkan kepada saya seperti saya pelajar baru:
+1. Baris mana yang mengawal [contoh: masa 5 saat pam]?
+2. Apa yang berlaku jika saya tukar nilai itu?
+3. Apa satu perkara dalam kod ini yang paling penting untuk saya faham?
+</code></pre></div></div><div class="card-prompt" id="D4"><div class="card-head"><span class="badge">D4</span><h3>Mula semula (chat terlalu panjang / AI keliru)</h3></div><p>Buka chat baharu, tampal <strong>K01</strong>, kemudian:</p>
+<div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Ini kod terakhir saya yang BERFUNGSI (Lab [NOMBOR]):
+[TAMPAL KOD DARI FAIL Lab#.ino]
+Saya mahu tambah: [CIRI BAHARU].
+Ubah kod ini sahaja, jangan ubah pin atau ciri yang sudah berfungsi.
+</code></pre></div></div></div><nav class="pn"><a class="prev" href="persediaan.html">← Persediaan</a><a class="next" href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor →</a></nav>
+<footer>Bahan Latihan IoT Smart Farming · Sistem Siram Pintar ESP32 · Kemajuan semakan disimpan dalam pelayar anda sahaja.</footer></main></div>
+<script src="assets/site.js"></script></body></html>

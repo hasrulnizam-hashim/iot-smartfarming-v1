@@ -1,0 +1,4 @@
+# Senarai library Wokwi (tab libraries.txt)
+Adafruit SSD1306
+Adafruit GFX Library
+PubSubClient

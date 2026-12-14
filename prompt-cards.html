@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Prompt Cards · Latihan IoT Smart Farming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><button class="menu" type="button" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="dot"></span>Latihan IoT Smart Farming</a><span class="tag">Sistem Siram Pintar ESP32 · Vibe Coding 6 Jam</span></header>
+<div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html" class="on">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
+<main class=""><p class="eb">Rujukan</p><h1>AI Prompt Cards</h1><ol>
+<li>Buka chat AI baharu dan tampal <strong>K01</strong> sekali sahaja di awal.</li>
+<li>Gunakan kad lab mengikut turutan. Tukar teks dalam <strong>[kurungan segi empat]</strong> kepada maklumat anda sendiri.</li>
+<li>Selepas kod jalan, tanya AI untuk terangkan (kad <strong>D3</strong>). Ralat? Gunakan <strong>D1</strong> atau <strong>D2</strong>.</li>
+<li>Chat terlalu panjang atau AI mula keliru? Gunakan <strong>D4</strong> untuk mula semula.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kad</th>
+<th>Lab</th>
+<th>Tahap</th>
+<th>Tugas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K01</td>
+<td>Semua</td>
+<td>—</td>
+<td>Prompt permulaan (konteks &amp; sambungan)</td>
+</tr>
+<tr>
+<td>K02–K03</td>
+<td>Lab 1</td>
+<td>Asas</td>
+<td>LED berkelip, butang</td>
+</tr>
+<tr>
+<td>K04–K05</td>
+<td>Lab 2</td>
+<td>Asas</td>
+<td>OLED, I2C scanner</td>
+</tr>
+<tr>
+<td>K06–K07</td>
+<td>Lab 3</td>
+<td>Asas+</td>
+<td>Sensor mentah, peratus</td>
+</tr>
+<tr>
+<td>K08–K09</td>
+<td>Lab 4</td>
+<td>Pertengahan</td>
+<td>Uji relay, kawalan pam</td>
+</tr>
+<tr>
+<td>K10</td>
+<td>Lab 5</td>
+<td>Pertengahan</td>
+<td>Siram automatik</td>
+</tr>
+<tr>
+<td>K11–K12</td>
+<td>Lab 6</td>
+<td>Lanjutan</td>
+<td>Web dashboard, MQTT</td>
+</tr>
+<tr>
+<td>K13–K15</td>
+<td>Lab 7</td>
+<td>Industri</td>
+<td>Modbus, LoRaWAN decoder, Node-RED</td>
+</tr>
+<tr>
+<td>D1–D4</td>
+<td>Semua</td>
+<td>—</td>
+<td>Debug &amp; penerangan</td>
+</tr>
+</tbody>
+</table></div>
+<h3>K01 · Prompt permulaan · tampal sekali di awal chat</h3>
+<pre><code>Saya pelajar baru belajar IoT, tiada asas pengaturcaraan.
+Saya guna ESP32 Dev Module (cip USB CH340) dengan Arduino IDE 2.
+Sambungan tetap saya:
+- LED dalaman: GPIO2, butang BOOT: GPIO0
+- OLED SSD1306 128x64 I2C (alamat 0x3C): SDA GPIO21, SCL GPIO22
+- Sensor kelembapan tanah kapasitif: AOUT ke GPIO34
+- Modul relay 5V (HIGH trigger): IN ke GPIO26, mengawal pam air 5V
+Peraturan untuk setiap jawapan:
+1. Beri kod LENGKAP dalam satu fail .ino, sedia untuk upload.
+2. Letak komen ringkas dalam Bahasa Melayu.
+3. Senaraikan library yang perlu dipasang.
+4. Cetak status ke Serial Monitor pada 115200 baud.
+5. Terangkan kod dalam 3-5 ayat mudah selepas kod.
+Balas &quot;SEDIA&quot; jika faham.
+</code></pre><h2>Permulaan</h2><div class="cards"><div class="card-prompt" id="K01"><div class="card-head"><span class="badge">K01</span><h3>Prompt permulaan · tampal sekali di awal chat</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Saya pelajar baru belajar IoT, tiada asas pengaturcaraan.
+Saya guna ESP32 Dev Module (cip USB CH340) dengan Arduino IDE 2.
+Sambungan tetap saya:
+- LED dalaman: GPIO2, butang BOOT: GPIO0
+- OLED SSD1306 128x64 I2C (alamat 0x3C): SDA GPIO21, SCL GPIO22
+- Sensor kelembapan tanah kapasitif: AOUT ke GPIO34
+- Modul relay 5V (HIGH trigger): IN ke GPIO26, mengawal pam air 5V
+Peraturan untuk setiap jawapan:
+1. Beri kod LENGKAP dalam satu fail .ino, sedia untuk upload.
+2. Letak komen ringkas dalam Bahasa Melayu.
+3. Senaraikan library yang perlu dipasang.
+4. Cetak status ke Serial Monitor pada 115200 baud.
+5. Terangkan kod dalam 3-5 ayat mudah selepas kod.
+Balas &quot;SEDIA&quot; jika faham.
+</code></pre></div></div></div><h2>Tahap Asas — Lab 1 & 2</h2><div class="cards"><div class="card-prompt" id="K02"><div class="card-head"><span class="badge">K02</span><h3>Lab 1 · LED berkelip</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Buat kod yang membuat LED di GPIO2 berkelip setiap 1 saat.
+Setiap kali LED bertukar, cetak &quot;LED ON&quot; atau &quot;LED OFF&quot; ke Serial Monitor.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> LED biru berkelip dan mesej muncul di Serial Monitor.</p></div><div class="card-prompt" id="K03"><div class="card-head"><span class="badge">K03</span><h3>Lab 1 · Cabaran butang</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Ubah kod tadi. Bila butang BOOT (GPIO0) ditekan, tukar kelajuan kelipan
+antara 1 saat dan 0.2 saat. Gunakan millis(), bukan delay(),
+supaya butang sentiasa dibaca.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> setiap tekanan BOOT menukar kelajuan.</p></div><div class="card-prompt" id="K04"><div class="card-head"><span class="badge">K04</span><h3>Lab 2 · Paparan OLED</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Paparkan pada OLED:
+Baris 1 (tulisan besar): nama saya &quot;[NAMA]&quot;
+Baris 2: &quot;Kit [NOMBOR KIT]&quot;
+Baris 3: kiraan saat sejak ESP32 dihidupkan, dikemas kini setiap saat.
+Tambah bar kemajuan di bahagian bawah yang penuh setiap 10 saat.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> nama, nombor kit dan kiraan saat dipaparkan.</p></div><div class="card-prompt" id="K05"><div class="card-head"><span class="badge">K05</span><h3>Lab 2 · I2C scanner (bila OLED kosong)</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>OLED saya tidak memaparkan apa-apa. Beri kod I2C scanner untuk ESP32
+(SDA GPIO21, SCL GPIO22) yang mencetak semua alamat peranti I2C
+yang dijumpai ke Serial Monitor.
+</code></pre></div>
+<p><strong>Keputusan:</strong> tiada alamat = semak wayar SDA/SCL/VCC/GND. Alamat lain (contoh 0x3D) = beritahu AI alamat sebenar.</p></div></div><h2>Asas+ & Pertengahan — Lab 3 & 4</h2><div class="cards"><div class="card-prompt" id="K06"><div class="card-head"><span class="badge">K06</span><h3>Lab 3 · Bacaan mentah sensor</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Baca nilai analog sensor kelembapan tanah di GPIO34 setiap 1 saat.
+Paparkan nilai mentah di OLED (tulisan besar) dan di Serial Monitor.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> nombor berubah bila sensor dipegang atau dicelup air. Catat nilai KERING dan BASAH dalam workbook.</p></div><div class="card-prompt" id="K07"><div class="card-head"><span class="badge">K07</span><h3>Lab 3 · Peratus kelembapan</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Ubah kod tadi. Nilai kering saya ialah [NILAI KERING] dan nilai basah ialah [NILAI BASAH].
+Tukar bacaan kepada peratus kelembapan 0-100% (kering = 0%, basah = 100%).
+Hadkan nilai supaya tidak kurang 0 atau lebih 100.
+Paparkan &quot;Kelembapan: 57%&quot; di OLED dan bar mendatar mengikut peratus.
+Ambil purata 10 bacaan supaya nilai tidak melompat-lompat.
+Tambah label KERING (&lt;30%), SEDERHANA (30-60%) atau BASAH (&gt;60%).
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> peratus naik bila sensor dicucuk ke tanah lembap.</p></div><div class="card-prompt" id="K08"><div class="card-head"><span class="badge">K08</span><h3>Lab 4 · Uji relay (tanpa pam)</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Hidupkan relay di GPIO26 selama 2 saat, kemudian matikan 2 saat, berulang.
+Cetak &quot;RELAY ON&quot;/&quot;RELAY OFF&quot; ke Serial Monitor.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> relay berbunyi klik dan LED pada modul relay menyala. Terbalik? Beritahu AI “relay saya aktif LOW” atau tukar jumper.</p></div><div class="card-prompt" id="K09"><div class="card-head"><span class="badge">K09</span><h3>Lab 4 · Kawalan pam manual</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Gabungkan dengan kod Lab 3. Tekan butang BOOT (GPIO0) untuk menghidupkan/mematikan
+pam melalui relay GPIO26.
+Paparkan &quot;POMPA: ON/OFF&quot; dan peratus kelembapan di OLED.
+Untuk keselamatan, matikan pam secara automatik selepas 5 saat walaupun butang
+tidak ditekan semula. Gunakan millis(), bukan delay(), supaya bacaan sensor
+tidak tergendala.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> air mengalir bila BOOT ditekan dan pam mati sendiri selepas 5 saat.</p></div></div><h2>Pertengahan & Lanjutan — Lab 5 & 6</h2><div class="cards"><div class="card-prompt" id="K10"><div class="card-head"><span class="badge">K10</span><h3>Lab 5 · Sistem siram automatik</h3></div><p>Reka logik dalam workbook dahulu, kemudian gunakan kad ini (atau tukar logik anda sendiri kepada prompt).</p>
+<div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Gabungkan semua kod sebelum ini menjadi sistem siram automatik:
+- Baca kelembapan (%) setiap 1 saat (kalibrasi: kering [NILAI], basah [NILAI]).
+- Jika kelembapan &lt; 30%, hidupkan pam.
+- Matikan pam bila kelembapan &gt; 60% ATAU pam sudah hidup 5 saat.
+- Selepas pam mati, tunggu 30 saat sebelum pam boleh hidup semula.
+- Butang BOOT tekan pendek menukar mod AUTO dan MANUAL.
+  Dalam mod MANUAL, tekan lama 1 saat untuk siram 3 saat.
+- OLED papar: mod, kelembapan %, status pam, dan kiraan masa rehat.
+- Gunakan millis(), tiada delay() yang panjang.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> pam hidup sendiri bila kering, berhenti sendiri, dan mematuhi masa rehat 30 saat.</p></div><div class="card-prompt" id="K11"><div class="card-head"><span class="badge">K11</span><h3>Lab 6A · Dashboard web di telefon</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tambah WiFi pada kod Lab 5. SSID: &quot;[NAMA WIFI]&quot;, kata laluan: &quot;[KATA LALUAN]&quot;.
+Bina web server di ESP32 dengan satu halaman mesra telefon yang memaparkan:
+kelembapan %, status pam, mod AUTO/MANUAL, dikemas kini setiap 2 saat tanpa refresh.
+Tambah butang &quot;SIRAM SEKARANG&quot; (3 saat) dan butang tukar mod.
+Paparkan alamat IP ESP32 di OLED dan Serial Monitor.
+Semua logik Lab 5 mesti terus berfungsi.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> halaman dibuka di telefon (WiFi yang sama) dan butang berfungsi.</p></div><div class="card-prompt" id="K12"><div class="card-head"><span class="badge">K12</span><h3>Lab 6B · MQTT ke dashboard kelas</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tambah MQTT (library PubSubClient). Broker: [IP BROKER], port 1883.
+Nombor kit saya: [NOMBOR KIT, contoh 07].
+- Setiap 5 saat publish kelembapan ke &quot;kelas/[KIT]/kelembapan&quot;,
+  status pam (ON/OFF) ke &quot;kelas/[KIT]/pam&quot; dan mod ke &quot;kelas/[KIT]/mod&quot;.
+- Gunakan Last Will: topik &quot;kelas/[KIT]/status&quot; = &quot;offline&quot; (retained),
+  dan publish &quot;online&quot; (retained) selepas bersambung.
+- Subscribe &quot;kelas/[KIT]/arahan&quot;: &quot;SIRAM&quot; = siram 3 saat, &quot;STOP&quot; = matikan pam,
+  &quot;AUTO&quot;/&quot;MANUAL&quot; = tukar mod.
+- Sambung semula secara automatik jika WiFi atau MQTT terputus, tanpa menyekat loop.
+- Kekalkan web server Lab 6A.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> kit anda muncul di dashboard kelas dan pam bertindak balas kepada arahan dari dashboard.</p></div></div><h2>Industri — Lab 7</h2><div class="cards"><div class="card-prompt" id="K13"><div class="card-head"><span class="badge">K13</span><h3>Stesen A · ESP32 Modbus RS485</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Saya ada ESP32 dan modul TTL-RS485 (TX GPIO17, RX GPIO16, guna Serial2).
+Peranti: Waveshare Modbus RTU IO 8CH, alamat 1, 9600 baud, 8N1.
+Dari jadual register peranti:
+- DO1-DO8 = coil 0x0000-0x0007, fungsi 05 (tulis satu coil)
+- DI1-DI8 = discrete input 0x0000-0x0007, fungsi 02
+Guna library ModbusMaster. Baca kelembapan tanah GPIO34
+(kering [NILAI], basah [NILAI]); jika &lt; 30% hidupkan DO1, jika &gt; 60% matikan DO1.
+Baca juga DI1-DI8 setiap 1 saat dan cetak ke Serial Monitor.
+Paparkan kod ralat Modbus jika komunikasi gagal.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> DO1 menyala bila sensor kering. Tiada respons? Tukar A/B atau TX/RX.</p></div><div class="card-prompt" id="K14"><div class="card-head"><span class="badge">K14</span><h3>Stesen B · Decoder LoRaWAN</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Peranti LoRaWAN saya (Dragino RS485-LN) menghantar payload hex ini:
+[SALIN PAYLOAD DARI CHIRPSTACK]
+Byte [NOMBOR BYTE] ialah status DI1-DI8 Waveshare (setiap bit = satu input, bit 0 = DI1).
+Tulis fungsi decodeUplink(input) JavaScript untuk ChirpStack v4 yang menukar
+payload kepada {DI1: true/false, ... DI8: true/false}.
+Terangkan setiap baris dengan bahasa mudah.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> decoder menunjukkan DI yang betul selepas suis ditukar.</p></div><div class="card-prompt" id="K15"><div class="card-head"><span class="badge">K15</span><h3>Stesen C · Flow Node-RED Modbus</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Jana flow Node-RED (format JSON untuk import) menggunakan node-red-contrib-modbus
+dan node-red-dashboard:
+- Port serial RS485 [PORT DARI PETUGAS], 9600 8N1, peranti alamat 1.
+- Baca discrete input 0-7 setiap 1 saat dan paparkan 8 lampu status di dashboard.
+- Satu suis dashboard untuk menulis coil 0 (DO1).
+Terangkan fungsi setiap nod.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> lampu DI muncul di dashboard dan suis menghidupkan DO1.</p></div></div><h2>Kad debug</h2><div class="cards"><div class="card-prompt" id="D1"><div class="card-head"><span class="badge">D1</span><h3>Ralat compile atau upload</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Saya dapat ralat ini semasa [compile / upload]:
+[TAMPAL MESEJ RALAT PENUH DARI ARDUINO IDE]
+Baiki kod dan terangkan punca ralat dalam 2 ayat mudah.
+Beri kod lengkap yang sudah dibaiki.
+</code></pre></div>
+<p><strong>Tip:</strong> salin <strong>semua</strong> teks merah, bukan baris terakhir sahaja.</p></div><div class="card-prompt" id="D2"><div class="card-head"><span class="badge">D2</span><h3>Kod jalan, tapi hasil salah</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Kod berjaya di-upload tetapi tidak berfungsi seperti dijangka.
+Apa yang BERLAKU: [contoh: pam tidak berhenti walaupun tanah basah]
+Apa yang SEPATUTNYA: [contoh: pam berhenti bila kelembapan &gt; 60%]
+Ini output Serial Monitor saya:
+[TAMPAL BEBERAPA BARIS SERIAL MONITOR]
+Apa kemungkinan puncanya, termasuk masalah sambungan wayar? Baiki kod jika perlu.
+</code></pre></div></div><div class="card-prompt" id="D3"><div class="card-head"><span class="badge">D3</span><h3>Terangkan kod (selepas berjaya)</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Kod ini sudah berfungsi. Terangkan kepada saya seperti saya pelajar baru:
+1. Baris mana yang mengawal [contoh: masa 5 saat pam]?
+2. Apa yang berlaku jika saya tukar nilai itu?
+3. Apa satu perkara dalam kod ini yang paling penting untuk saya faham?
+</code></pre></div></div><div class="card-prompt" id="D4"><div class="card-head"><span class="badge">D4</span><h3>Mula semula (chat terlalu panjang / AI keliru)</h3></div><p>Buka chat baharu, tampal <strong>K01</strong>, kemudian:</p>
+<div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Ini kod terakhir saya yang BERFUNGSI (Lab [NOMBOR]):
+[TAMPAL KOD DARI FAIL Lab#.ino]
+Saya mahu tambah: [CIRI BAHARU].
+Ubah kod ini sahaja, jangan ubah pin atau ciri yang sudah berfungsi.
+</code></pre></div></div></div><div class="note">Versi cetak untuk dipotong: <a href="assets/muat-turun/AI_Prompt_Cards.pdf">AI_Prompt_Cards.pdf</a></div><nav class="pn"><a class="prev" href="refleksi.html">← Refleksi</a><a class="next" href="slides.html">Slide →</a></nav>
+<footer>Bahan Latihan IoT Smart Farming · Sistem Siram Pintar ESP32 · Kemajuan semakan disimpan dalam pelayar anda sahaja.</footer></main></div>
+<script src="assets/site.js"></script></body></html>

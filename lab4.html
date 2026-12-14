@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 4 — Relay &amp; pam air · Latihan IoT Smart Farming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><button class="menu" type="button" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="dot"></span>Latihan IoT Smart Farming</a><span class="tag">Sistem Siram Pintar ESP32 · Vibe Coding 6 Jam</span></header>
+<div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html" class="on">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
+<main class=""><p class="eb">40 min · Pertengahan</p><h1>Lab 4 — Relay &amp; pam air</h1><p><strong>Objektif:</strong> mengawal pam menggunakan relay.</p>
+<p><strong>Konsep:</strong> pin ESP32 hanya 3.3V dengan arus sangat kecil — tidak cukup untuk pam. <strong>Relay</strong> ialah suis elektrik yang “ditekan” oleh ESP32. Terminal relay: <strong>COM</strong> (biasa), <strong>NO</strong> (bersambung bila relay ON), <strong>NC</strong> (bersambung bila relay OFF).</p>
+<p><strong>Sambungan:</strong> rujuk diagram Lab 4–6 di bawah.</p>
+<ol>
+<li>Relay VCC → 5V (VIN), GND → GND, IN → GPIO26. Jumper relay: <strong>HIGH</strong>.</li>
+<li>Uji relay dahulu <strong>tanpa pam</strong> (kad K08) — dengar bunyi klik.</li>
+<li>Cabut USB. Adapter 5V (+) → relay COM; relay NO → pam merah; pam hitam → adapter (−).</li>
+<li>Letak pam <strong>dalam cawan air</strong> dan hujung paip di bekas tanah.</li>
+<li>Minta pengajar semak sebelum hidupkan.</li>
+</ol>
+<figure><a href="assets/diagrams/Lab4-6_Sistem_Siram_Lengkap.png" target="_blank"><img src="assets/diagrams/Lab4-6_Sistem_Siram_Lengkap.png" alt="Wiring diagram Lab 4–6 — sistem siram lengkap" loading="lazy"></a><figcaption>Wiring diagram Lab 4–6 — sistem siram lengkap · klik untuk besarkan</figcaption></figure>
+
+<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K08"><div class="card-head"><span class="badge">K08</span><h3>Lab 4 · Uji relay (tanpa pam)</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Hidupkan relay di GPIO26 selama 2 saat, kemudian matikan 2 saat, berulang.
+Cetak &quot;RELAY ON&quot;/&quot;RELAY OFF&quot; ke Serial Monitor.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> relay berbunyi klik dan LED pada modul relay menyala. Terbalik? Beritahu AI “relay saya aktif LOW” atau tukar jumper.</p></div><div class="card-prompt" id="K09"><div class="card-head"><span class="badge">K09</span><h3>Lab 4 · Kawalan pam manual</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Gabungkan dengan kod Lab 3. Tekan butang BOOT (GPIO0) untuk menghidupkan/mematikan
+pam melalui relay GPIO26.
+Paparkan &quot;POMPA: ON/OFF&quot; dan peratus kelembapan di OLED.
+Untuk keselamatan, matikan pam secara automatik selepas 5 saat walaupun butang
+tidak ditekan semula. Gunakan millis(), bukan delay(), supaya bacaan sensor
+tidak tergendala.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> air mengalir bila BOOT ditekan dan pam mati sendiri selepas 5 saat.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab4_Relay_Pam">simulasi Wokwi Lab 4</a>.</div><h2>Semakan</h2>
+<ul>
+<li class="task"><input type="checkbox"> Relay berbunyi klik mengikut arahan (K08)</li>
+<li class="task"><input type="checkbox"> Pengajar sudah menyemak litar pam</li>
+<li class="task"><input type="checkbox"> Air mengalir bila BOOT ditekan, berhenti bila ditekan semula</li>
+<li class="task"><input type="checkbox"> Pam mati sendiri selepas 5 saat</li>
+</ul>
+<h2>Soalan</h2>
+<ol>
+<li>Kenapa pam tidak disambung terus ke pin ESP32?</li>
+<li>Jika pam disambung ke NC dan bukan NO, apa yang akan berlaku?</li>
+</ol><nav class="pn"><a class="prev" href="lab3.html">← Lab 3 · Sensor kelembapan tanah</a><a class="next" href="lab5.html">Lab 5 · Sistem siram automatik →</a></nav>
+<footer>Bahan Latihan IoT Smart Farming · Sistem Siram Pintar ESP32 · Kemajuan semakan disimpan dalam pelayar anda sahaja.</footer></main></div>
+<script src="assets/site.js"></script></body></html>

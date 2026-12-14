@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 6 — IoT: dashboard telefon &amp; MQTT kelas · Latihan IoT Smart Farming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><button class="menu" type="button" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="dot"></span>Latihan IoT Smart Farming</a><span class="tag">Sistem Siram Pintar ESP32 · Vibe Coding 6 Jam</span></header>
+<div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html" class="on">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
+<main class=""><p class="eb">60 min · Lanjutan</p><h1>Lab 6 — IoT: dashboard telefon &amp; MQTT kelas</h1><p><strong>Objektif:</strong> memantau dan mengawal sistem dari jauh.</p>
+<p><strong>Konsep:</strong> sistem menjadi IoT bila disambung ke rangkaian.</p>
+<ul>
+<li><strong>6A — Web server:</strong> ESP32 menjadi laman web kecil; buka alamat IP-nya di telefon.</li>
+<li><strong>6B — MQTT:</strong> ESP32 <em>publish</em> (hantar) data ke topik, dashboard kelas <em>subscribe</em> (langgan) topik itu — seperti kumpulan WhatsApp.</li>
+</ul>
+<h2>Maklumat rangkaian (salin dari papan putih)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Perkara</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nama WiFi (SSID)</td>
+<td></td>
+</tr>
+<tr>
+<td>Kata laluan WiFi</td>
+<td></td>
+</tr>
+<tr>
+<td>IP broker MQTT</td>
+<td></td>
+</tr>
+<tr>
+<td>Topik saya</td>
+<td>kelas / ____ / kelembapan</td>
+</tr>
+<tr>
+<td>Alamat IP ESP32 saya (dari OLED)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K11"><div class="card-head"><span class="badge">K11</span><h3>Lab 6A · Dashboard web di telefon</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tambah WiFi pada kod Lab 5. SSID: &quot;[NAMA WIFI]&quot;, kata laluan: &quot;[KATA LALUAN]&quot;.
+Bina web server di ESP32 dengan satu halaman mesra telefon yang memaparkan:
+kelembapan %, status pam, mod AUTO/MANUAL, dikemas kini setiap 2 saat tanpa refresh.
+Tambah butang &quot;SIRAM SEKARANG&quot; (3 saat) dan butang tukar mod.
+Paparkan alamat IP ESP32 di OLED dan Serial Monitor.
+Semua logik Lab 5 mesti terus berfungsi.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> halaman dibuka di telefon (WiFi yang sama) dan butang berfungsi.</p></div><div class="card-prompt" id="K12"><div class="card-head"><span class="badge">K12</span><h3>Lab 6B · MQTT ke dashboard kelas</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tambah MQTT (library PubSubClient). Broker: [IP BROKER], port 1883.
+Nombor kit saya: [NOMBOR KIT, contoh 07].
+- Setiap 5 saat publish kelembapan ke &quot;kelas/[KIT]/kelembapan&quot;,
+  status pam (ON/OFF) ke &quot;kelas/[KIT]/pam&quot; dan mod ke &quot;kelas/[KIT]/mod&quot;.
+- Gunakan Last Will: topik &quot;kelas/[KIT]/status&quot; = &quot;offline&quot; (retained),
+  dan publish &quot;online&quot; (retained) selepas bersambung.
+- Subscribe &quot;kelas/[KIT]/arahan&quot;: &quot;SIRAM&quot; = siram 3 saat, &quot;STOP&quot; = matikan pam,
+  &quot;AUTO&quot;/&quot;MANUAL&quot; = tukar mod.
+- Sambung semula secara automatik jika WiFi atau MQTT terputus, tanpa menyekat loop.
+- Kekalkan web server Lab 6A.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> kit anda muncul di dashboard kelas dan pam bertindak balas kepada arahan dari dashboard.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab6B_MQTT_Kelas">simulasi Wokwi Lab 6</a>.</div><h2>Semakan</h2>
+<ul>
+<li class="task"><input type="checkbox"> Halaman web dibuka di telefon (telefon di WiFi yang sama)</li>
+<li class="task"><input type="checkbox"> Butang SIRAM SEKARANG di telefon menghidupkan pam</li>
+<li class="task"><input type="checkbox"> Kit saya muncul di dashboard kelas di projektor</li>
+<li class="task"><input type="checkbox"> Pam bertindak balas kepada arahan dari dashboard kelas</li>
+</ul>
+<h2>Soalan</h2>
+<ol>
+<li>Apa beza <em>publish</em> dan <em>subscribe</em>?</li>
+<li>Kenapa setiap pelajar mesti guna nombor kit yang berbeza dalam topik?</li>
+<li>Apa kelebihan dashboard kelas berbanding halaman web di ESP32?</li>
+</ol><nav class="pn"><a class="prev" href="lab5.html">← Lab 5 · Sistem siram automatik</a><a class="next" href="lab7.html">Lab 7 · Stesen IoT industri →</a></nav>
+<footer>Bahan Latihan IoT Smart Farming · Sistem Siram Pintar ESP32 · Kemajuan semakan disimpan dalam pelayar anda sahaja.</footer></main></div>
+<script src="assets/site.js"></script></body></html>

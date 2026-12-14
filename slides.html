@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide · Latihan IoT Smart Farming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><button class="menu" type="button" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="dot"></span>Latihan IoT Smart Farming</a><span class="tag">Sistem Siram Pintar ESP32 · Vibe Coding 6 Jam</span></header>
+<div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html" class="on">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
+<main class="wide"><link rel="stylesheet" href="assets/deck.css"><p class="eb">Pembentangan</p><h1>Slide latihan</h1>
+<p>Gunakan butang atau kekunci ← → untuk bergerak. <b>F</b> = skrin penuh.</p>
+<div class="viewer" tabindex="0"><div class="stage"><div class="deck"><section id="cover" class="dark">
+<p class="eyebrow">Latihan IoT · 6 jam · Vibe Coding</p>
+<h1>Sistem Siram<br>Pintar ESP32</h1>
+<p class="lead">Bina sistem IoT sebenar tanpa perlu menghafal kod — anda beri arahan, AI tulis kod.</p>
+<div class="spacer"></div>
+<p class="small">[Nama pengajar] · [Institusi] · [Tarikh]</p>
+
+</section>
+<section id="agenda">
+<p class="eyebrow">Hari ini</p>
+<h2>Agenda 6 jam</h2>
+<table class="t"><tr><th>Masa</th><th>Sesi</th><th>Hasil</th></tr><tr><td>8:30</td><td>Pengenalan & vibe coding</td><td>Upload pertama</td></tr><tr><td>9:00</td><td>Lab 1 · LED & Serial</td><td>LED berkelip</td></tr><tr><td>9:30</td><td>Lab 2 · OLED</td><td>Nama di skrin</td></tr><tr><td>10:25</td><td>Lab 3 · Sensor tanah</td><td>% kelembapan</td></tr><tr><td>11:05</td><td>Lab 4 · Relay & pam</td><td>Pam dikawal</td></tr><tr><td>11:45</td><td>Lab 5 · Siram automatik</td><td>Sistem pintar</td></tr><tr><td>13:35</td><td>Lab 6 · IoT</td><td>Telefon & dashboard kelas</td></tr><tr><td>14:35</td><td>Lab 7 · Stesen industri</td><td>Modbus & LoRaWAN</td></tr><tr><td>15:20</td><td>Pameran & refleksi</td><td>Demo 1 minit</td></tr></table>
+</section>
+<section id="iot">
+<p class="eyebrow">Pengenalan</p>
+<h2>Apa itu IoT?</h2>
+<p class="lead">Internet of Things = benda biasa yang boleh <b>merasa</b>, <b>membuat keputusan</b> dan <b>berhubung</b> melalui internet.</p>
+<div class="grid3"><div class="card fade d1"><p class="tag">Rumah</p><h3>Lampu pintar</h3><p>Dihidupkan dari telefon, ikut jadual</p></div><div class="card fade d2"><p class="tag">Ladang</p><h3>Fertigasi</h3><p>Siram &amp; baja ikut kelembapan tanah</p></div><div class="card fade d3"><p class="tag">Kilang</p><h3>Pemantauan mesin</h3><p>Amaran sebelum mesin rosak</p></div></div>
+
+</section>
+<section id="projek">
+<p class="eyebrow">Projek hari ini</p>
+<h2>Sistem Siram Pintar</h2>
+<div class="flow"><div class="node fade d1"><h3>Sensor tanah</h3><p>Rasa kebasahan</p></div><p class="arrow">→</p><div class="node hl fade d2"><h3>ESP32</h3><p>Buat keputusan</p></div><p class="arrow">→</p><div class="node fade d3"><h3>Relay + pam</h3><p>Siram pokok</p></div></div>
+<div class="flow"><div class="node fade d2"><h3>OLED</h3><p>Papar status</p></div><div class="node fade d3"><h3>Telefon</h3><p>Kawal via WiFi</p></div><div class="node fade d4"><h3>Dashboard kelas</h3><p>35 kit di projektor</p></div></div>
+
+</section>
+<section id="kit">
+<p class="eyebrow">Pengenalan</p>
+<h2>Kenali kit anda</h2>
+<div class="grid3"><div class="card fade d1"><p class="tag">Pemproses</p><h3>ESP32 + base board</h3><p>Komputer kecil dengan WiFi</p></div><div class="card fade d2"><p class="tag">Input</p><h3>Sensor kapasitif</h3><p>Ukur kelembapan tanah</p></div><div class="card fade d3"><p class="tag">Output</p><h3>OLED 0.96&quot;</h3><p>Skrin maklumat</p></div><div class="card fade d4"><p class="tag">Output</p><h3>Relay + pam</h3><p>Suis + pam air 5V</p></div><div class="card fade d4"><p class="tag">Kuasa</p><h3>Adapter 5V 2A</h3><p>Khas untuk pam</p></div><div class="card fade d4"><p class="tag">Sambungan</p><h3>USB-C + jumper</h3><p>Kuasa, upload &amp; wayar</p></div></div>
+
+</section>
+<section id="ipo" class="accent">
+<p class="eyebrow">Konsep asas</p>
+<h1>Input → Proses → Output</h1>
+<p class="lead" style="color:#F6F8F3">Setiap sistem IoT hari ini: sensor <b>merasa</b>, ESP32 <b>memutuskan</b>, pam <b>bertindak</b> — dan rangkaian membolehkan kita <b>memantau dari jauh</b>.</p>
+</section>
+<section id="vibe">
+<p class="eyebrow">Vibe coding</p>
+<h2>Anda beri arahan, AI tulis kod</h2>
+<div class="grid3"><div class="card fade d1"><p class="tag">Anda</p><h3>Reka &amp; terangkan</h3><p>Apa yang mahu berlaku, pin mana, syarat apa</p></div><div class="card fade d2"><p class="tag">AI</p><h3>Tulis kod</h3><p>Kod lengkap Arduino dengan komen BM</p></div><div class="card fade d3"><p class="tag">Anda</p><h3>Uji &amp; baiki</h3><p>Upload, perhati, laporkan ralat kepada AI</p></div></div>
+
+</section>
+<section id="ksts">
+<p class="eyebrow">Vibe coding</p>
+<h2>Formula prompt K-S-T-S</h2>
+<div class="grid4"><div class="card fade d1"><p class="tag">K</p><h3>Konteks</h3><p>“ESP32 Dev Module, Arduino IDE”</p></div><div class="card fade d2"><p class="tag">S</p><h3>Sambungan</h3><p>“OLED SDA GPIO21, SCL GPIO22”</p></div><div class="card fade d3"><p class="tag">T</p><h3>Tugas</h3><p>“Papar nama &amp; kiraan saat”</p></div><div class="card fade d4"><p class="tag">S</p><h3>Syarat</h3><p>“Komen BM, Serial 115200, satu fail”</p></div></div>
+<p class="lead">Makin jelas arahan, makin tepat kod.</p>
+</section>
+<section id="k01">
+<p class="eyebrow">Kad K01</p>
+<h2>Prompt permulaan</h2>
+<div class="row"><div style="flex:1.6"><p class="prompt">Saya pelajar baru belajar IoT...<br>Saya guna ESP32 Dev Module (CH340) + Arduino IDE 2.<br>Sambungan tetap saya:<br>- LED GPIO2, butang BOOT GPIO0<br>- OLED SSD1306 I2C: SDA 21, SCL 22<br>- Sensor tanah: AOUT GPIO34<br>- Relay (HIGH trigger): IN GPIO26<br>Peraturan: kod lengkap satu fail,<br>komen BM, senarai library, Serial 115200.</p></div><div class="side"><p class="num">K01</p><p class="ok"><b>Berjaya jika:</b> AI membalas “SEDIA”.</p><p>Tampal <b>sekali</b> di awal setiap chat baharu.</p></div></div>
+</section>
+<section id="kitaran">
+<p class="eyebrow">Vibe coding</p>
+<h2>Kitaran Minta → Upload → Uji → Baiki</h2>
+<div class="grid4"><div class="card fade d1"><p class="tag">1</p><h3>Minta</h3><p>Prompt K-S-T-S</p></div><div class="card fade d2"><p class="tag">2</p><h3>Upload</h3><p>Arduino IDE → port → Upload</p></div><div class="card fade d3"><p class="tag">3</p><h3>Uji</h3><p>Perkakasan + Serial Monitor</p></div><div class="card fade d4"><p class="tag">4</p><h3>Baiki</h3><p>Ralat penuh → AI (kad D1/D2)</p></div></div>
+<p class="warn">Jangan tulis “tak jalan”. Salin <b>mesej ralat penuh</b>, atau terangkan apa yang berlaku vs apa yang sepatutnya.</p>
+</section>
+<section id="keselamatan" class="dark">
+<p class="eyebrow">Sebelum mula</p>
+<h2>Peraturan keselamatan</h2>
+<ul class="list"><li>Cabut USB & adapter sebelum ubah wayar</li><li>Air jauh dari laptop dan papan litar — guna dulang</li><li>Jangan sambung 5V ke pin 3V3 atau GPIO</li><li>Pam mesti terendam sebelum dihidupkan</li><li>Rakan sebelah semak sambungan sebelum USB disambung</li><li>Bekalan 12V di stesen industri — pengajar sahaja</li></ul>
+
+</section>
+<section id="setup">
+<p class="eyebrow">Sesi 0</p>
+<h2>Upload pertama anda</h2>
+<div class="grid2"><div class="card"><p class="tag">Langkah</p><ul class="list"><li>Sambung ESP32 ke laptop (USB-C)</li><li>Tools → Board → <b>ESP32 Dev Module</b></li><li>Tools → Port → pilih COM baharu</li><li>File → Examples → Basics → Blink</li><li>Tekan Upload (→)</li></ul></div><div class="card"><p class="tag">Masalah biasa</p><h3>Port COM tiada</h3><p>Pasang driver CH340 atau tukar kabel (bukan kabel cas sahaja).</p><h3>Failed to connect</h3><p>Tekan & tahan butang BOOT semasa “Connecting…”.</p></div></div>
+
+</section>
+<section id="lab1">
+<p class="eyebrow">Lab 1 · 30 min · Asas</p>
+<h2>Output digital &amp; Serial Monitor</h2>
+<div class="grid3"><div class="card fade d1"><p class="tag">HIGH</p><h3>3.3V = ON</h3><p>Pin mengeluarkan voltan</p></div><div class="card fade d2"><p class="tag">LOW</p><h3>0V = OFF</h3><p>Pin tiada voltan</p></div><div class="card fade d3"><p class="tag">Serial</p><h3>“Mata” ESP32</h3><p>Lihat apa yang ESP32 fikirkan</p></div></div>
+<p class="lead"><b>setup()</b> berjalan sekali · <b>loop()</b> berulang selama-lamanya.</p>
+
+</section>
+<section id="lab1t">
+<p class="eyebrow">Lab 1 · Tugasan</p>
+<h2>LED berkelip</h2>
+<div class="row"><div style="flex:1.6"><p class="prompt">Buat kod yang membuat LED di GPIO2<br>berkelip setiap 1 saat.<br>Setiap kali LED bertukar, cetak<br>&quot;LED ON&quot; atau &quot;LED OFF&quot; ke Serial Monitor.</p></div><div class="side"><p class="num">K02</p><p class="ok"><b>Berjaya jika:</b> LED biru berkelip, mesej di Serial Monitor (115200).</p><p>Cabaran <b>K03</b>: butang BOOT tukar kelajuan.</p></div></div>
+</section>
+<section id="lab2">
+<p class="eyebrow">Lab 2 · 40 min · Asas</p>
+<h2>I2C: dua wayar, banyak peranti</h2>
+<div class="grid3"><div class="card fade d1"><p class="tag">SDA</p><h3>Data</h3><p>GPIO21</p></div><div class="card fade d2"><p class="tag">SCL</p><h3>Jam</h3><p>GPIO22</p></div><div class="card fade d3"><p class="tag">Alamat</p><h3>0x3C</h3><p>Nombor “rumah” OLED</p></div></div>
+<p class="warn">OLED disambung ke <b>3V3, bukan 5V</b>.</p>
+</section>
+<section id="lab2d">
+<div class="row" style="height:824px"><img class="diagram" src="assets/diagrams/Lab2_OLED.png" alt="Wiring diagram Lab 2: OLED ke ESP32"><div class="side"><p class="eyebrow">Lab 2 · Sambungan</p><h2>4 wayar F/F</h2><p>VCC → 3V3</p><p>GND → GND</p><p>SDA → D21</p><p>SCL → D22</p><p class="warn">Cabut USB dahulu. Rakan sebelah semak.</p></div></div>
+</section>
+<section id="lab2t">
+<p class="eyebrow">Lab 2 · Tugasan</p>
+<h2>Nama anda di OLED</h2>
+<div class="row"><div style="flex:1.6"><p class="prompt">Paparkan pada OLED:<br>Baris 1 (besar): nama saya &quot;[NAMA]&quot;<br>Baris 2: &quot;Kit [NOMBOR]&quot;<br>Baris 3: kiraan saat sejak dihidupkan.<br>Tambah bar kemajuan yang penuh<br>setiap 10 saat.</p></div><div class="side"><p class="num">K04</p><p class="ok"><b>Berjaya jika:</b> Nama, nombor kit dan kiraan saat dipaparkan.</p><p>Skrin kosong? Kad <b>K05</b> — I2C scanner.</p></div></div>
+</section>
+<section id="lab3">
+<p class="eyebrow">Lab 3 · 40 min · Asas+</p>
+<h2>Input analog: 0 hingga 4095</h2>
+<div class="grid2"><div class="card fade d1"><p class="tag">Tanah kering</p><p class="num">~3050</p><p>Nombor TINGGI</p></div><div class="card fade d2"><p class="tag">Tanah basah</p><p class="num">~1350</p><p>Nombor RENDAH</p></div></div>
+<p class="lead">Sensor kapasitif membaca <b>terbalik</b> — sebab itu kita perlu kalibrasi.</p>
+
+</section>
+<section id="lab3d">
+<div class="row" style="height:824px"><img class="diagram" src="assets/diagrams/Lab3_Sensor_OLED.png" alt="Wiring diagram Lab 3: sensor tanah dan OLED"><div class="side"><p class="eyebrow">Lab 3 · Sambungan</p><h2>Tambah sensor tanah</h2><p>VCC → 3V3</p><p>GND → GND</p><p>AOUT → <b>D34</b> (ADC1)</p><p>OLED kekal seperti Lab 2</p><p class="warn">GPIO34 kekal berfungsi semasa WiFi aktif (Lab 6).</p></div></div>
+</section>
+<section id="lab3k">
+<p class="eyebrow">Lab 3 · Kalibrasi</p>
+<h2>Setiap sensor berbeza — ukur sendiri</h2>
+<div class="grid3"><div class="card"><p class="num">1</p><h3>K06</h3><p>Papar bacaan mentah</p></div><div class="card"><p class="num">2</p><h3>Catat</h3><p>Udara = KERING · Cawan air = BASAH (dalam workbook)</p></div><div class="card"><p class="num">3</p><h3>K07</h3><p>Masukkan nilai anda → peratus 0–100%</p></div></div>
+<p class="warn">Rendam hanya hingga <b>garisan penanda</b>. Bahagian atas tidak kalis air.</p>
+</section>
+<section id="lab4">
+<p class="eyebrow">Lab 4 · 40 min · Pertengahan</p>
+<h2>Kenapa perlu relay?</h2>
+<div class="grid2"><div class="card"><p class="tag">Masalah</p><h3>Pin ESP32 terlalu lemah</h3><p>3.3V dan arus sangat kecil — tidak mampu menghidupkan pam.</p></div><div class="card"><p class="tag">Penyelesaian</p><h3>Relay = suis elektrik</h3><p>ESP32 “menekan” relay; relay menyambung kuasa adapter 5V ke pam.</p></div></div>
+<div class="grid3"><div class="card fade d1"><p class="tag">COM</p><h3>Biasa</h3><p>Masuk kuasa</p></div><div class="card fade d2"><p class="tag">NO</p><h3>Terbuka biasa</h3><p>Sambung bila ON</p></div><div class="card fade d3"><p class="tag">NC</p><h3>Tertutup biasa</h3><p>Sambung bila OFF</p></div></div>
+
+</section>
+<section id="lab4d">
+<div class="row" style="height:824px"><img class="diagram" src="assets/diagrams/Lab4-6_Sistem_Siram_Lengkap.png" alt="Wiring diagram sistem siram lengkap"><div class="side"><p class="eyebrow">Lab 4–6 · Sambungan</p><h2>Sistem lengkap</h2><p>Relay: VCC → VIN · GND · IN → <b>D26</b></p><p>Adapter (+) → COM</p><p>NO → pam merah</p><p>Pam hitam → adapter (−)</p><p class="warn">Uji relay dahulu tanpa pam. Pengajar semak sebelum pam disambung.</p></div></div>
+</section>
+<section id="lab4t">
+<p class="eyebrow">Lab 4 · Tugasan</p>
+<h2>Kawal pam dengan butang</h2>
+<div class="row"><div style="flex:1.6"><p class="prompt">Gabungkan dengan kod Lab 3. Tekan BOOT<br>(GPIO0) untuk hidup/matikan pam melalui<br>relay GPIO26. Papar &quot;POMPA: ON/OFF&quot;<br>dan peratus kelembapan di OLED.<br>Matikan pam automatik selepas 5 saat.<br>Guna millis(), bukan delay().</p></div><div class="side"><p class="num">K08 → K09</p><p class="ok"><b>Berjaya jika:</b> Air mengalir bila BOOT ditekan; pam mati sendiri selepas 5 s.</p><p class="warn">Pam <b>dalam air</b> sebelum dihidupkan.</p></div></div>
+</section>
+<section id="lab5">
+<p class="eyebrow">Lab 5 · 50 min · Pertengahan</p>
+<h2>Ambang &amp; histerisis</h2>
+<svg aria-label="Graf histerisis: kelembapan turun ke 30 peratus, pam ON, naik ke 60 peratus, pam OFF" width="1664" height="430" viewBox="0 0 1664 430">
+<rect x="0" y="0" width="1664" height="430" fill="#FFFFFF" rx="16"/>
+<rect x="430" y="20" width="230" height="370" fill="#DCEBFA"/><rect x="1130" y="20" width="230" height="370" fill="#DCEBFA"/>
+<line x1="80" y1="110" x2="1620" y2="110" stroke="#2E8B57" stroke-width="3" stroke-dasharray="14 10"/>
+<line x1="80" y1="290" x2="1620" y2="290" stroke="#C27A12" stroke-width="3" stroke-dasharray="14 10"/>
+<polyline points="80,150 430,290 660,110 1130,290 1360,110 1620,210" fill="none" stroke="#14301F" stroke-width="7" stroke-linejoin="round"/>
+<text x="1630" y="100" font-size="26" fill="#2E8B57" text-anchor="end" font-family="Inter">60% → pam OFF</text>
+<text x="1630" y="330" font-size="26" fill="#C27A12" text-anchor="end" font-family="Inter">30% → pam ON</text>
+<text x="545" y="380" font-size="26" fill="#1E5FA8" text-anchor="middle" font-family="Inter">pam menyiram</text>
+<text x="1245" y="380" font-size="26" fill="#1E5FA8" text-anchor="middle" font-family="Inter">pam menyiram</text>
+<text x="80" y="50" font-size="26" fill="#44514A" font-family="Inter">Kelembapan tanah (%)</text>
+</svg>
+<p class="lead">Jika ON dan OFF pada nombor sama, relay akan hidup-mati tanpa henti. Jurang 30–60% menghalangnya.</p>
+
+</section>
+<section id="lab5l" class="dark">
+<p class="eyebrow">Lab 5 · Reka logik dahulu</p>
+<h2>AI tulis kod — anda tentukan logik</h2>
+<p class="prompt" style="background:#1E4230">JIKA kelembapan &lt; 30% DAN pam tidak rehat → hidupkan pam<br>JIKA kelembapan &gt; 60% ATAU pam sudah 5 s → matikan pam<br>SELEPAS pam mati → rehat 30 s<br>JIKA BOOT ditekan pendek → tukar AUTO / MANUAL<br>JIKA MANUAL dan BOOT ditekan lama → siram 3 s</p>
+<p class="lead">Tulis peraturan anda dalam workbook sebelum membuka AI.</p>
+
+</section>
+<section id="lab5t">
+<p class="eyebrow">Lab 5 · Tugasan</p>
+<h2>Sistem siram automatik</h2>
+<div class="row"><div style="flex:1.6"><p class="prompt">Gabungkan semua kod menjadi sistem<br>siram automatik: &lt; 30% pam ON;<br>&gt; 60% ATAU 5 s pam OFF; rehat 30 s;<br>BOOT pendek = AUTO/MANUAL;<br>MANUAL + tekan lama 1 s = siram 3 s.<br>OLED: mod, %, pam, kiraan rehat.<br>Guna millis(), tiada delay() panjang.</p></div><div class="side"><p class="num">K10</p><p class="ok"><b>Berjaya jika:</b> Pam hidup &amp; berhenti sendiri, rehat 30 s dipatuhi.</p><p>Uji: cabut sensor (kering) → cucuk ke tanah basah.</p></div></div>
+</section>
+<section id="lab6" class="accent">
+<p class="eyebrow">Lab 6 · 60 min · Lanjutan</p>
+<h1>Dari pintar<br>ke IoT</h1>
+<p class="lead" style="color:#F6F8F3">Sistem anda sudah pintar. Kini kita sambungkan ke rangkaian — supaya boleh dipantau dan dikawal dari mana-mana.</p>
+
+</section>
+<section id="lab6a">
+<p class="eyebrow">Lab 6A · Telefon</p>
+<h2>Dashboard di telefon anda</h2>
+<div class="row"><div style="flex:1.6"><p class="prompt">Tambah WiFi pada kod Lab 5.<br>SSID: &quot;[NAMA WIFI]&quot;, kata laluan &quot;[...]&quot;.<br>Bina web server: halaman mesra telefon<br>papar %, pam, mod - kemas kini 2 s.<br>Butang &quot;SIRAM SEKARANG&quot; &amp; &quot;TUKAR MOD&quot;.<br>Papar alamat IP di OLED.</p></div><div class="side"><p class="num">K11</p><p class="ok"><b>Berjaya jika:</b> Buka IP di telefon; butang berfungsi.</p><p class="warn">Telefon mesti di WiFi yang sama. ESP32 hanya 2.4 GHz.</p></div></div>
+</section>
+<section id="lab6b">
+<p class="eyebrow">Lab 6B · MQTT</p>
+<h2>Publish &amp; subscribe</h2>
+<div class="flow"><div class="node fade d1"><h3>Kit 07</h3><p>publish<br>kelas/07/kelembapan</p></div><p class="arrow">→</p><div class="node hl fade d2"><h3>Broker</h3><p>IRIV PiControl<br>[IP BROKER]:1883</p></div><p class="arrow">→</p><div class="node fade d3"><h3>Dashboard</h3><p>subscribe<br>kelas/+/+</p></div></div>
+<div class="grid2"><p class="ok">Seperti kumpulan WhatsApp: hantar ke <b>topik</b>, semua yang melanggan akan terima.</p><p class="warn">Guna <b>nombor kit anda sendiri</b> dalam topik.</p></div>
+
+</section>
+<section id="lab6bt">
+<p class="eyebrow">Lab 6B · Tugasan</p>
+<h2>Sertai dashboard kelas</h2>
+<div class="row"><div style="flex:1.6"><p class="prompt">Tambah MQTT (PubSubClient).<br>Broker: [IP], port 1883. Kit saya: [07].<br>Publish setiap 5 s: kelas/07/kelembapan,<br>kelas/07/pam, kelas/07/mod.<br>Last Will: kelas/07/status = offline.<br>Subscribe kelas/07/arahan:<br>SIRAM / STOP / AUTO / MANUAL.</p></div><div class="side"><p class="num">K12</p><p class="ok"><b>Berjaya jika:</b> Kit anda muncul di projektor dan bertindak balas kepada arahan.</p><p>Kemuncak: <b>SEMUA KIT → SIRAM</b>.</p></div></div>
+</section>
+<section id="lab7">
+<p class="eyebrow">Lab 7 · 45 min · Pendedahan industri</p>
+<h2>Makmal vs industri</h2>
+<table class="t"><tr><th>Aspek</th><th>Kit makmal</th><th>Peranti industri</th></tr><tr><td>Kuasa</td><td>5V USB</td><td>12/24V DC, DIN rail</td></tr><tr><td>Sambungan</td><td>Jumper wire</td><td>Terminal skru, RS485 berpintal</td></tr><tr><td>Komunikasi</td><td>WiFi, I2C</td><td>Modbus RS485, LoRaWAN</td></tr><tr><td>Perlindungan</td><td>Tiada</td><td>Optocoupler, lonjakan</td></tr><tr><td>Pemprosesan</td><td>ESP32</td><td>PiControl (edge) + gateway</td></tr></table>
+<p class="lead">3 stesen · 15 minit setiap satu · seorang wakil menaip prompt.</p>
+</section>
+<section id="stesenA">
+<div class="row" style="height:824px"><img class="diagram" src="assets/diagrams/Lab7A_Stesen_Modbus_RS485.png" alt="Wiring diagram Stesen A: ESP32, TTL-RS485 dan Waveshare IO 8CH"><div class="side"><p class="eyebrow">Stesen A · Kad K13</p><h2>ESP32 Modbus RS485</h2><p>ESP32 menjadi <b>Modbus master</b></p><p>Waveshare IO 8CH: 8 input + 8 output</p><p>Tampal jadual register ke dalam prompt</p><p>Tanah kering → DO1 ON</p><p class="warn">Kenapa kilang guna RS485? Jarak jauh, tahan gangguan, banyak peranti satu bas.</p></div></div>
+</section>
+<section id="stesenB">
+<p class="eyebrow">Stesen B · Kad K14</p>
+<h2>LoRaWAN: jarak kilometer, tanpa WiFi</h2>
+<div class="flow"><div class="node"><h3>Waveshare IO</h3><p>DI / DO</p></div><p class="arrow">→</p><div class="node"><h3>RS485-LN</h3><p>Modbus → LoRa</p></div><p class="arrow">→</p><div class="node hl"><h3>LPS8v2</h3><p>Gateway AS923</p></div><p class="arrow">→</p><div class="node"><h3>ChirpStack</h3><p>+ Node-RED</p></div></div>
+<div class="grid2"><p class="ok"><b>Tugasan:</b> tukar suis DI, lihat paket uplink, minta AI tulis decoder payload.</p><p class="warn">Bila pilih LoRaWAN berbanding WiFi?</p></div>
+</section>
+<section id="stesenC">
+<p class="eyebrow">Stesen C · Kad K15</p>
+<h2>PiControl: komputer industri di lokasi</h2>
+<div class="grid2"><div class="card"><p class="tag">IRIV PiControl CM5</p><h3>Raspberry Pi CM5 industri</h3><p>RS485 terbina dalam, menjalankan Node-RED dan broker dashboard kelas.</p></div><div class="card"><p class="tag">Tugasan</p><h3>Flow Node-RED dari AI</h3><p>Baca DI0–7 setiap 1 s → 8 lampu dashboard; suis menulis coil 0 (DO1).</p></div></div>
+<p class="warn">Edge computing: keputusan dibuat di lokasi, tidak bergantung pada internet.</p>
+</section>
+<section id="pameran" class="dark">
+<p class="eyebrow">15:20 · Pameran</p>
+<h2>Demo 1 minit + 1 soalan</h2>
+<div class="grid2"><ul class="list"><li>Kenapa pam tidak disambung terus ke ESP32?</li><li>Kenapa OFF pada 60% dan bukan 30%?</li><li>Kenapa sensor perlu kalibrasi?</li><li>Apa beza publish dan subscribe?</li></ul><ul class="list"><li>Apa fungsi SDA dan SCL?</li><li>Kenapa millis() dan bukan delay()?</li><li>Bila pilih LoRaWAN?</li><li>Apa yang AI tidak boleh buat untuk anda?</li></ul></div>
+
+</section>
+<section id="refleksi" class="accent">
+<p class="eyebrow">Penutup</p>
+<h1>IoT = rasa + putus<br>+ tindak + hubung</h1>
+<p class="lead" style="color:#F6F8F3">Vibe coding = idea jelas + uji + baiki. Teruskan di rumah dengan Wokwi, dan cuba projek IoT anda sendiri.</p>
+<div class="spacer"></div>
+<p class="small" style="color:#F6F8F3">Isi refleksi dalam workbook · Kemas kit: cabut USB & adapter, keringkan pam</p>
+</section>
+</div></div></div>
+<div class="ctrl"><button type="button" data-go="-1">← Sebelum</button><span class="count"></span><button type="button" data-go="1">Seterusnya →</button><button type="button" data-fs>Skrin penuh</button></div><nav class="pn"><a class="prev" href="prompt-cards.html">← AI Prompt Cards</a><a class="next" href="wokwi.html">Simulasi Wokwi →</a></nav>
+<footer>Bahan Latihan IoT Smart Farming · Sistem Siram Pintar ESP32 · Kemajuan semakan disimpan dalam pelayar anda sahaja.</footer></main></div>
+<script src="assets/site.js"></script></body></html>

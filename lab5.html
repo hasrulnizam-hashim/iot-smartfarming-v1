@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 5 — Sistem siram automatik · Latihan IoT Smart Farming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><button class="menu" type="button" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="dot"></span>Latihan IoT Smart Farming</a><span class="tag">Sistem Siram Pintar ESP32 · Vibe Coding 6 Jam</span></header>
+<div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html">Lab 4 · Relay &amp; pam air</a><a href="lab5.html" class="on">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
+<main class=""><p class="eb">50 min · Pertengahan</p><h1>Lab 5 — Sistem siram automatik</h1><p><strong>Objektif:</strong> menggabungkan sensor, keputusan dan pam menjadi sistem automatik.</p>
+<p><strong>Konsep:</strong></p>
+<ul>
+<li><strong>Ambang:</strong> pam ON bila kelembapan di bawah 30%.</li>
+<li><strong>Histerisis:</strong> pam OFF hanya bila melebihi 60%. Jika ON dan OFF pada nombor yang sama, relay akan hidup-mati tanpa henti.</li>
+<li><strong>Had keselamatan:</strong> pam maksimum 5 saat, kemudian rehat 30 saat supaya air sempat meresap.</li>
+</ul>
+<p><strong>Sambungan:</strong> sama seperti Lab 4.</p>
+<h2>Reka logik dahulu (sebelum menggunakan AI)</h2>
+<p>Tulis peraturan sistem anda dalam Bahasa Melayu biasa. Contoh baris pertama sudah diberi.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>JIKA …</th>
+<th>MAKA …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>kelembapan &lt; 30% DAN pam tidak dalam masa rehat</td>
+<td>hidupkan pam</td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Ujian sistem</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Ujian</th>
+<th>Jangkaan</th>
+<th>Keputusan sebenar</th>
+<th>☑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cabut sensor dari tanah (kering)</td>
+<td>Pam ON</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Cucuk sensor ke tanah yang disiram</td>
+<td>Pam OFF</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Selepas pam OFF, keringkan sensor semula</td>
+<td>Pam menunggu 30 s</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tekan BOOT pendek</td>
+<td>Mod bertukar AUTO/MANUAL</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mod MANUAL, tekan BOOT lama 1 s</td>
+<td>Siram 3 s</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Soalan</h2>
+<ol>
+<li>Terangkan histerisis dengan contoh dari kehidupan harian (contoh: penyaman udara).</li>
+<li>Kenapa sistem perlu masa rehat selepas menyiram?</li>
+</ol><nav class="pn"><a class="prev" href="lab4.html">← Lab 4 · Relay &amp; pam air</a><a class="next" href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas →</a></nav>
+<footer>Bahan Latihan IoT Smart Farming · Sistem Siram Pintar ESP32 · Kemajuan semakan disimpan dalam pelayar anda sahaja.</footer></main></div>
+<script src="assets/site.js"></script></body></html>

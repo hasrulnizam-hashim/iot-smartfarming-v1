@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 7 — Stesen IoT industri · Latihan IoT Smart Farming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><button class="menu" type="button" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="dot"></span>Latihan IoT Smart Farming</a><span class="tag">Sistem Siram Pintar ESP32 · Vibe Coding 6 Jam</span></header>
+<div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html" class="on">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
+<main class=""><p class="eb">45 min · Industri</p><h1>Lab 7 — Stesen IoT industri</h1><p><strong>Objektif:</strong> melihat bagaimana sistem yang sama dibina di kilang dan ladang sebenar, dan belajar memberi AI dokumentasi peranti sebagai konteks.</p>
+<p><strong>Cara kerja:</strong> kumpulan anda bergilir ke 3 stesen, 15 minit setiap satu. Seorang wakil menaip prompt; yang lain menyemak sambungan dan keputusan.</p>
+<p><strong>Pengajaran utama:</strong> jika AI tidak kenal sesuatu peranti, <strong>tampal jadual register atau manual</strong> ke dalam prompt.</p>
+<h2>Kad stesen</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K13"><div class="card-head"><span class="badge">K13</span><h3>Stesen A · ESP32 Modbus RS485</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Saya ada ESP32 dan modul TTL-RS485 (TX GPIO17, RX GPIO16, guna Serial2).
+Peranti: Waveshare Modbus RTU IO 8CH, alamat 1, 9600 baud, 8N1.
+Dari jadual register peranti:
+- DO1-DO8 = coil 0x0000-0x0007, fungsi 05 (tulis satu coil)
+- DI1-DI8 = discrete input 0x0000-0x0007, fungsi 02
+Guna library ModbusMaster. Baca kelembapan tanah GPIO34
+(kering [NILAI], basah [NILAI]); jika &lt; 30% hidupkan DO1, jika &gt; 60% matikan DO1.
+Baca juga DI1-DI8 setiap 1 saat dan cetak ke Serial Monitor.
+Paparkan kod ralat Modbus jika komunikasi gagal.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> DO1 menyala bila sensor kering. Tiada respons? Tukar A/B atau TX/RX.</p></div><div class="card-prompt" id="K14"><div class="card-head"><span class="badge">K14</span><h3>Stesen B · Decoder LoRaWAN</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Peranti LoRaWAN saya (Dragino RS485-LN) menghantar payload hex ini:
+[SALIN PAYLOAD DARI CHIRPSTACK]
+Byte [NOMBOR BYTE] ialah status DI1-DI8 Waveshare (setiap bit = satu input, bit 0 = DI1).
+Tulis fungsi decodeUplink(input) JavaScript untuk ChirpStack v4 yang menukar
+payload kepada {DI1: true/false, ... DI8: true/false}.
+Terangkan setiap baris dengan bahasa mudah.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> decoder menunjukkan DI yang betul selepas suis ditukar.</p></div><div class="card-prompt" id="K15"><div class="card-head"><span class="badge">K15</span><h3>Stesen C · Flow Node-RED Modbus</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Jana flow Node-RED (format JSON untuk import) menggunakan node-red-contrib-modbus
+dan node-red-dashboard:
+- Port serial RS485 [PORT DARI PETUGAS], 9600 8N1, peranti alamat 1.
+- Baca discrete input 0-7 setiap 1 saat dan paparkan 8 lampu status di dashboard.
+- Satu suis dashboard untuk menulis coil 0 (DO1).
+Terangkan fungsi setiap nod.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> lampu DI muncul di dashboard dan suis menghidupkan DO1.</p></div></div><h2>Aktiviti stesen</h2><h3>Stesen A — ESP32 Modbus RS485 (kad K13)</h3>
+<p>ESP32 → modul TTL-RS485 → Waveshare IO 8CH. Rujuk diagram Lab 7A di bawah.</p>
+<figure><a href="assets/diagrams/Lab7A_Stesen_Modbus_RS485.png" target="_blank"><img src="assets/diagrams/Lab7A_Stesen_Modbus_RS485.png" alt="Wiring diagram Lab 7 Stesen A — Modbus RS485" loading="lazy"></a><figcaption>Wiring diagram Lab 7 Stesen A — Modbus RS485 · klik untuk besarkan</figcaption></figure>
+
+<ul>
+<li class="task"><input type="checkbox"> DO1 menyala bila sensor kering</li>
+<li class="task"><input type="checkbox"> Status DI1–DI8 dipaparkan di Serial Monitor</li>
+</ul>
+<p>Kenapa kilang guna RS485 dan bukan jumper wire? </p>
+<h3>Stesen B — LoRaWAN (kad K14)</h3>
+<p>Waveshare IO → RS485-LN → gateway LPS8v2 → server ChirpStack.</p>
+<ul>
+<li class="task"><input type="checkbox"> Paket uplink muncul bila keadaan DI ditukar</li>
+<li class="task"><input type="checkbox"> Fungsi decoder daripada AI menukar payload hex kepada DI1–DI8</li>
+</ul>
+<p>Bila anda pilih LoRaWAN berbanding WiFi? </p>
+<h3>Stesen C — IRIV PiControl &amp; Node-RED (kad K15)</h3>
+<p>PiControl (komputer industri) membaca dan mengawal Waveshare IO melalui RS485.</p>
+<ul>
+<li class="task"><input type="checkbox"> Lampu DI muncul di dashboard Node-RED</li>
+<li class="task"><input type="checkbox"> Suis dashboard menghidupkan DO1</li>
+</ul>
+<p>Apa kelebihan keputusan dibuat di lokasi (edge) tanpa internet? </p>
+<h3>Bandingkan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Kit makmal saya</th>
+<th>Peranti industri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bekalan kuasa</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Cara sambungan wayar</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Protokol komunikasi</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Jarak maksimum anggaran</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div><nav class="pn"><a class="prev" href="lab6.html">← Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a class="next" href="refleksi.html">Refleksi →</a></nav>
+<footer>Bahan Latihan IoT Smart Farming · Sistem Siram Pintar ESP32 · Kemajuan semakan disimpan dalam pelayar anda sahaja.</footer></main></div>
+<script src="assets/site.js"></script></body></html>

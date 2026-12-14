@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 1 — LED berkelip &amp; Serial Monitor · Latihan IoT Smart Farming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><button class="menu" type="button" aria-label="Menu">☰</button><a class="brand" href="index.html"><span class="dot"></span>Latihan IoT Smart Farming</a><span class="tag">Sistem Siram Pintar ESP32 · Vibe Coding 6 Jam</span></header>
+<div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html" class="on">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
+<main class=""><p class="eb">30 min · Asas</p><h1>Lab 1 — LED berkelip &amp; Serial Monitor</h1><p><strong>Objektif:</strong> upload kod pertama, faham output digital (ON/OFF) dan guna Serial Monitor.</p>
+<p><strong>Konsep:</strong> pin GPIO boleh mengeluarkan 3.3V (<strong>HIGH</strong>) atau 0V (<strong>LOW</strong>). Bahagian <code>setup()</code> dijalankan sekali; <code>loop()</code> berulang tanpa henti.</p>
+<p><strong>Sambungan:</strong> tiada wayar. Sambung kabel USB-C sahaja. LED biru dalaman berada di GPIO2.</p>
+<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K02"><div class="card-head"><span class="badge">K02</span><h3>Lab 1 · LED berkelip</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Buat kod yang membuat LED di GPIO2 berkelip setiap 1 saat.
+Setiap kali LED bertukar, cetak &quot;LED ON&quot; atau &quot;LED OFF&quot; ke Serial Monitor.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> LED biru berkelip dan mesej muncul di Serial Monitor.</p></div><div class="card-prompt" id="K03"><div class="card-head"><span class="badge">K03</span><h3>Lab 1 · Cabaran butang</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Ubah kod tadi. Bila butang BOOT (GPIO0) ditekan, tukar kelajuan kelipan
+antara 1 saat dan 0.2 saat. Gunakan millis(), bukan delay(),
+supaya butang sentiasa dibaca.
+</code></pre></div>
+<p><strong>Berjaya jika:</strong> setiap tekanan BOOT menukar kelajuan.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab1_Blink">simulasi Wokwi Lab 1</a>.</div><h2>Semakan</h2>
+<ul>
+<li class="task"><input type="checkbox"> LED biru di papan berkelip setiap 1 saat</li>
+<li class="task"><input type="checkbox"> Mesej “LED ON / LED OFF” muncul di Serial Monitor</li>
+<li class="task"><input type="checkbox"> Cabaran: butang BOOT menukar kelajuan kelipan</li>
+</ul>
+<h2>Soalan</h2>
+<ol>
+<li>Baris kod mana yang menentukan tempoh 1 saat? </li>
+<li>Apa yang berlaku jika nombor itu ditukar kepada 200? </li>
+</ol><nav class="pn"><a class="prev" href="vibe-coding.html">← Asas vibe coding</a><a class="next" href="lab2.html">Lab 2 · Paparan OLED →</a></nav>
+<footer>Bahan Latihan IoT Smart Farming · Sistem Siram Pintar ESP32 · Kemajuan semakan disimpan dalam pelayar anda sahaja.</footer></main></div>
+<script src="assets/site.js"></script></body></html>
