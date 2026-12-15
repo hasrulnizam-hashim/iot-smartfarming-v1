@@ -44,23 +44,30 @@
 </tr>
 </tbody>
 </table></div>
-<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K11"><div class="card-head"><span class="badge">K11</span><h3>Lab 6A · Dashboard web di telefon</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tambah WiFi pada kod Lab 5. SSID: &quot;[NAMA WIFI]&quot;, kata laluan: &quot;[KATA LALUAN]&quot;.
-Bina web server di ESP32 dengan satu halaman mesra telefon yang memaparkan:
-kelembapan %, status pam, mod AUTO/MANUAL, dikemas kini setiap 2 saat tanpa refresh.
-Tambah butang &quot;SIRAM SEKARANG&quot; (3 saat) dan butang tukar mod.
-Paparkan alamat IP ESP32 di OLED dan Serial Monitor.
-Semua logik Lab 5 mesti terus berfungsi.
+<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K11"><div class="card-head"><span class="badge">K11</span><h3>Lab 6A · Dashboard web di telefon</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tambah WiFi dan halaman web pada kod Lab 5.
+WiFi: &quot;[NAMA WIFI]&quot;, kata laluan: &quot;[KATA LALUAN WIFI]&quot;.
+Guna library WebServer yang sudah ada dalam pakej ESP32 (bukan AsyncWebServer).
+- Halaman &quot;/&quot; papar kelembapan % dan status pam dengan tulisan besar, mesra telefon.
+- Halaman refresh sendiri setiap 5 saat guna &lt;meta http-equiv=&quot;refresh&quot;&gt;, tanpa JavaScript.
+- Satu butang &quot;SIRAM SEKARANG&quot; yang membuka &quot;/siram&quot; untuk siram 3 saat.
+- Paparkan alamat IP ESP32 di OLED dan Serial Monitor.
+Panggil server.handleClient() dalam loop(). Tukar delay() yang panjang (contoh rehat 30 saat)
+kepada pemasa millis() yang mudah supaya halaman web sentiasa boleh dibuka.
 </code></pre></div>
-<p><strong>Berjaya jika:</strong> halaman dibuka di telefon (WiFi yang sama) dan butang berfungsi.</p></div><div class="card-prompt" id="K12"><div class="card-head"><span class="badge">K12</span><h3>Lab 6B · MQTT ke dashboard kelas</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tambah MQTT (library PubSubClient). Broker: [IP BROKER], port 1883.
-Nombor kit saya: [NOMBOR KIT, contoh 07].
-- Setiap 5 saat publish kelembapan ke &quot;kelas/[KIT]/kelembapan&quot;,
-  status pam (ON/OFF) ke &quot;kelas/[KIT]/pam&quot; dan mod ke &quot;kelas/[KIT]/mod&quot;.
-- Gunakan Last Will: topik &quot;kelas/[KIT]/status&quot; = &quot;offline&quot; (retained),
-  dan publish &quot;online&quot; (retained) selepas bersambung.
-- Subscribe &quot;kelas/[KIT]/arahan&quot;: &quot;SIRAM&quot; = siram 3 saat, &quot;STOP&quot; = matikan pam,
-  &quot;AUTO&quot;/&quot;MANUAL&quot; = tukar mod.
-- Sambung semula secara automatik jika WiFi atau MQTT terputus, tanpa menyekat loop.
-- Kekalkan web server Lab 6A.
+<p><strong>Berjaya jika:</strong> halaman dibuka di telefon (WiFi yang sama) dan butang SIRAM SEKARANG berfungsi.</p></div><div class="card-prompt" id="K12"><div class="card-head"><span class="badge">K12</span><h3>Lab 6B · MQTT ke dashboard kelas</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tambah MQTT pada kod Lab 6A. Guna library &quot;PubSubClient&quot; (oleh Nick O'Leary).
+Broker: [IP BROKER], port 1883, user &quot;[USER MQTT]&quot;, kata laluan &quot;[KATA LALUAN MQTT]&quot;.
+Nombor kit saya: [KIT, contoh 07]. Client ID: &quot;kit[KIT]&quot;.
+1. Semasa connect, tetapkan Last Will: topik &quot;kelas/[KIT]/status&quot;, mesej &quot;offline&quot;, retained.
+   Selepas berjaya connect, publish &quot;online&quot; (retained) ke topik yang sama.
+2. Setiap 5 saat, publish:
+   &quot;kelas/[KIT]/kelembapan&quot; = nombor peratus sahaja (contoh 57)
+   &quot;kelas/[KIT]/pam&quot; = &quot;ON&quot; atau &quot;OFF&quot;
+   &quot;kelas/[KIT]/mod&quot; = &quot;AUTO&quot; atau &quot;MANUAL&quot;
+3. Subscribe &quot;kelas/[KIT]/arahan&quot;:
+   &quot;SIRAM&quot; = siram 3 saat, &quot;STOP&quot; = pam OFF,
+   &quot;AUTO&quot; = siram automatik aktif, &quot;MANUAL&quot; = siram automatik berhenti.
+4. Jika MQTT terputus, cuba sambung semula setiap 5 saat.
+5. Kekalkan halaman web Lab 6A. Panggil client.loop() dan server.handleClient() dalam loop().
 </code></pre></div>
 <p><strong>Berjaya jika:</strong> kit anda muncul di dashboard kelas dan pam bertindak balas kepada arahan dari dashboard.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab6B_MQTT_Kelas">simulasi Wokwi Lab 6</a>.</div><h2>Semakan</h2>
 <ul>

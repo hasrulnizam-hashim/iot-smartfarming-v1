@@ -11,8 +11,8 @@
 <p><strong>Konsep:</strong></p>
 <ul>
 <li><strong>Ambang:</strong> pam ON bila kelembapan di bawah 30%.</li>
-<li><strong>Histerisis:</strong> pam OFF hanya bila melebihi 60%. Jika ON dan OFF pada nombor yang sama, relay akan hidup-mati tanpa henti.</li>
-<li><strong>Had keselamatan:</strong> pam maksimum 5 saat, kemudian rehat 30 saat supaya air sempat meresap.</li>
+<li><strong>Siram sekejap:</strong> pam ON hanya 3 saat setiap kali, supaya air tidak melimpah.</li>
+<li><strong>Masa rehat:</strong> selepas menyiram, tunggu 30 saat supaya air sempat meresap sebelum sensor dibaca semula. Tanpa rehat, pam akan hidup-mati tanpa henti kerana sensor belum sempat basah.</li>
 </ul>
 <p><strong>Sambungan:</strong> sama seperti Lab 4.</p>
 <h2>Reka logik dahulu (sebelum menggunakan AI)</h2>
@@ -66,31 +66,25 @@
 <tbody>
 <tr>
 <td>Cabut sensor dari tanah (kering)</td>
-<td>Pam ON</td>
+<td>Pam ON 3 s, kemudian OFF</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td>Cucuk sensor ke tanah yang disiram</td>
-<td>Pam OFF</td>
+<td>Pam kekal OFF</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Selepas pam OFF, keringkan sensor semula</td>
-<td>Pam menunggu 30 s</td>
+<td>Selepas pam OFF, sensor masih kering</td>
+<td>OLED papar REHAT 30 → 0, kemudian siram semula</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td>Tekan BOOT pendek</td>
-<td>Mod bertukar AUTO/MANUAL</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Mod MANUAL, tekan BOOT lama 1 s</td>
-<td>Siram 3 s</td>
+<td>Tekan BOOT</td>
+<td>Siram manual 3 s</td>
 <td></td>
 <td></td>
 </tr>
@@ -98,7 +92,7 @@
 </table></div>
 <h2>Soalan</h2>
 <ol>
-<li>Terangkan histerisis dengan contoh dari kehidupan harian (contoh: penyaman udara).</li>
+<li>Kenapa kita siram 3 saat sahaja dan bukan terus siram sehingga tanah basah?</li>
 <li>Kenapa sistem perlu masa rehat selepas menyiram?</li>
 </ol><nav class="pn"><a class="prev" href="lab4.html">← Lab 4 · Relay &amp; pam air</a><a class="next" href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas →</a></nav>
 <footer>Bahan Latihan IoT Smart Farming · Sistem Siram Pintar ESP32 · Kemajuan semakan disimpan dalam pelayar anda sahaja.</footer></main></div>

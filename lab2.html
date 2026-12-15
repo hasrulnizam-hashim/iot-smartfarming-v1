@@ -12,17 +12,20 @@
 <p><strong>Sambungan:</strong> OLED ke <strong>header I2C</strong> pada expansion board: GND → GND, VCC → VCC, SCL → D22, SDA → D21 (jumper F/F). Pastikan <strong>JUMP pada 3.3V</strong>. Rujuk diagram Lab 2 di bawah.</p>
 <figure><a href="assets/diagrams/Lab2_OLED.png" target="_blank"><img src="assets/diagrams/Lab2_OLED.png" alt="Wiring diagram Lab 2 — OLED I2C" loading="lazy"></a><figcaption>Wiring diagram Lab 2 — OLED I2C · klik untuk besarkan</figcaption></figure>
 
-<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K04"><div class="card-head"><span class="badge">K04</span><h3>Lab 2 · Paparan OLED</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Paparkan pada OLED:
-Baris 1 (tulisan besar): nama saya &quot;[NAMA]&quot;
-Baris 2: &quot;Kit [NOMBOR KIT]&quot;
-Baris 3: kiraan saat sejak ESP32 dihidupkan, dikemas kini setiap saat.
-Tambah bar kemajuan di bahagian bawah yang penuh setiap 10 saat.
+<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K04"><div class="card-head"><span class="badge">K04</span><h3>Lab 2 · Paparan OLED</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tulis kod untuk OLED SSD1306 (I2C alamat 0x3C, SDA GPIO21, SCL GPIO22).
+Guna library &quot;Adafruit SSD1306&quot; dan &quot;Adafruit GFX Library&quot;.
+Paparan:
+Baris 1 (tulisan besar): [NAMA ANDA]
+Baris 2: Kit [NOMBOR KIT]
+Baris 3: Masa: [bilangan saat sejak ESP32 hidup] s
+Kemas kini paparan setiap 1 saat.
 </code></pre></div>
-<p><strong>Berjaya jika:</strong> nama, nombor kit dan kiraan saat dipaparkan.</p></div><div class="card-prompt" id="K05"><div class="card-head"><span class="badge">K05</span><h3>Lab 2 · I2C scanner (bila OLED kosong)</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>OLED saya tidak memaparkan apa-apa. Beri kod I2C scanner untuk ESP32
-(SDA GPIO21, SCL GPIO22) yang mencetak semua alamat peranti I2C
-yang dijumpai ke Serial Monitor.
+<p><strong>Berjaya jika:</strong> nama, nombor kit dan kiraan saat dipaparkan.</p>
+<p><strong>Cabaran (pilihan):</strong> tambah ayat ini ke prompt seterusnya: <code>Tambah satu bar di bahagian bawah skrin yang bertambah panjang dan penuh setiap 10 saat.</code></p></div><div class="card-prompt" id="K05"><div class="card-head"><span class="badge">K05</span><h3>Lab 2 · I2C scanner (bila OLED kosong)</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>OLED saya tidak memaparkan apa-apa. Beri kod I2C scanner yang pendek untuk ESP32
+(SDA GPIO21, SCL GPIO22). Cetak alamat setiap peranti I2C yang dijumpai ke Serial Monitor
+setiap 3 saat.
 </code></pre></div>
-<p><strong>Keputusan:</strong> tiada alamat = semak wayar SDA/SCL/VCC/GND. Alamat lain (contoh 0x3D) = beritahu AI alamat sebenar.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab2_OLED">simulasi Wokwi Lab 2</a>.</div><h2>Semakan</h2>
+<p><strong>Keputusan:</strong> tiada alamat = semak wayar SDA, SCL, VCC, GND. Alamat lain (contoh 0x3D) = beritahu AI alamat sebenar.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab2_OLED">simulasi Wokwi Lab 2</a>.</div><h2>Semakan</h2>
 <ul>
 <li class="task"><input type="checkbox"> Rakan sebelah sudah menyemak 4 wayar sebelum USB disambung</li>
 <li class="task"><input type="checkbox"> Nama dan nombor kit dipaparkan</li>

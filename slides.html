@@ -62,7 +62,7 @@
 <section id="k01">
 <p class="eyebrow">Kad K01</p>
 <h2>Prompt permulaan</h2>
-<div class="row"><div style="flex:1.6"><p class="prompt">Saya pelajar baru belajar IoT...<br>Saya guna ESP32 Dev Module (CH340) + Arduino IDE 2.<br>Sambungan tetap saya:<br>- LED GPIO2, butang BOOT GPIO0<br>- OLED SSD1306 I2C: SDA 21, SCL 22<br>- Sensor tanah: AOUT GPIO34<br>- Relay (HIGH trigger): IN GPIO26<br>Peraturan: kod lengkap satu fail,<br>komen BM, senarai library, Serial 115200.</p></div><div class="side"><p class="num">K01</p><p class="ok"><b>Berjaya jika:</b> AI membalas “SEDIA”.</p><p>Tampal <b>sekali</b> di awal setiap chat baharu.</p></div></div>
+<div class="row"><div style="flex:1.6"><p class="prompt">Anda guru Arduino yang sabar. Saya pelajar baru IoT,<br>TIADA asas pengaturcaraan. ESP32 Dev Module (CH340), Arduino IDE 2.<br>- LED GPIO2, butang BOOT GPIO0<br>- OLED SSD1306 I2C 0x3C: SDA 21, SCL 22<br>- Sensor tanah: AOUT GPIO34<br>- Relay pam GPIO26: HIGH = ON<br>Peraturan: kod LENGKAP, MUDAH &amp; PENDEK (delay, if/else),<br>komen BM, senarai library, Serial 115200.<br>Jangan tulis kod sekarang. Balas &quot;SEDIA&quot; sahaja.</p></div><div class="side"><p class="num">K01</p><p class="ok"><b>Berjaya jika:</b> AI membalas “SEDIA”.</p><p>Tampal <b>sekali</b> di awal chat baharu — Gemini, ChatGPT atau Copilot percuma.</p></div></div>
 </section>
 <section id="kitaran">
 <p class="eyebrow">Vibe coding</p>
@@ -92,7 +92,7 @@
 <section id="lab1t">
 <p class="eyebrow">Lab 1 · Tugasan</p>
 <h2>LED berkelip</h2>
-<div class="row"><div style="flex:1.6"><p class="prompt">Buat kod yang membuat LED di GPIO2<br>berkelip setiap 1 saat.<br>Setiap kali LED bertukar, cetak<br>&quot;LED ON&quot; atau &quot;LED OFF&quot; ke Serial Monitor.</p></div><div class="side"><p class="num">K02</p><p class="ok"><b>Berjaya jika:</b> LED biru berkelip, mesej di Serial Monitor (115200).</p><p>Cabaran <b>K03</b>: butang BOOT tukar kelajuan.</p></div></div>
+<div class="row"><div style="flex:1.6"><p class="prompt">Tulis kod: LED dalaman di GPIO2 ON selama<br>1 saat, kemudian OFF 1 saat, berulang.<br>Setiap kali LED bertukar, cetak<br>&quot;LED ON&quot; atau &quot;LED OFF&quot; ke Serial Monitor.</p></div><div class="side"><p class="num">K02</p><p class="ok"><b>Berjaya jika:</b> LED biru berkelip, mesej di Serial Monitor (115200).</p><p>Cabaran <b>K03</b>: butang BOOT tukar kelajuan.</p></div></div>
 </section>
 <section id="lab2">
 <p class="eyebrow">Lab 2 · 40 min · Asas</p>
@@ -101,12 +101,12 @@
 <p class="warn">OLED disambung ke <b>3V3, bukan 5V</b>.</p>
 </section>
 <section id="lab2d">
-<div class="row" style="height:824px"><img class="diagram" src="assets/diagrams/Lab2_OLED.png" alt="Wiring diagram Lab 2: OLED ke ESP32"><div class="side"><p class="eyebrow">Lab 2 · Sambungan</p><h2>4 wayar F/F</h2><p>VCC → 3V3</p><p>GND → GND</p><p>SDA → D21</p><p>SCL → D22</p><p class="warn">Cabut USB dahulu. Rakan sebelah semak.</p></div></div>
+<div class="row" style="height:824px"><img class="diagram" src="assets/diagrams/Lab2_OLED.png" alt="Wiring diagram Lab 2: OLED ke ESP32"><div class="side"><p class="eyebrow">Lab 2 · Sambungan</p><h2>Header I2C</h2><p>GND → GND</p><p>VCC → VCC</p><p>SCL → <b>D22</b></p><p>SDA → <b>D21</b></p><p>JUMP pada <b>3.3V</b></p><p class="warn">Cabut USB dahulu. Rakan sebelah semak.</p></div></div>
 </section>
 <section id="lab2t">
 <p class="eyebrow">Lab 2 · Tugasan</p>
 <h2>Nama anda di OLED</h2>
-<div class="row"><div style="flex:1.6"><p class="prompt">Paparkan pada OLED:<br>Baris 1 (besar): nama saya &quot;[NAMA]&quot;<br>Baris 2: &quot;Kit [NOMBOR]&quot;<br>Baris 3: kiraan saat sejak dihidupkan.<br>Tambah bar kemajuan yang penuh<br>setiap 10 saat.</p></div><div class="side"><p class="num">K04</p><p class="ok"><b>Berjaya jika:</b> Nama, nombor kit dan kiraan saat dipaparkan.</p><p>Skrin kosong? Kad <b>K05</b> — I2C scanner.</p></div></div>
+<div class="row"><div style="flex:1.6"><p class="prompt">Tulis kod untuk OLED SSD1306 (0x3C, SDA 21, SCL 22).<br>Guna library Adafruit SSD1306 &amp; Adafruit GFX.<br>Baris 1 (besar): [NAMA ANDA]<br>Baris 2: Kit [NOMBOR KIT]<br>Baris 3: Masa: [saat sejak hidup] s<br>Kemas kini setiap 1 saat.</p></div><div class="side"><p class="num">K04</p><p class="ok"><b>Berjaya jika:</b> Nama, nombor kit dan kiraan saat dipaparkan.</p><p>Skrin kosong? Kad <b>K05</b> — I2C scanner.</p></div></div>
 </section>
 <section id="lab3">
 <p class="eyebrow">Lab 3 · 40 min · Asas+</p>
@@ -116,7 +116,7 @@
 
 </section>
 <section id="lab3d">
-<div class="row" style="height:824px"><img class="diagram" src="assets/diagrams/Lab3_Sensor_OLED.png" alt="Wiring diagram Lab 3: sensor tanah dan OLED"><div class="side"><p class="eyebrow">Lab 3 · Sambungan</p><h2>Tambah sensor tanah</h2><p>VCC → 3V3</p><p>GND → GND</p><p>AOUT → <b>D34</b> (ADC1)</p><p>OLED kekal seperti Lab 2</p><p class="warn">GPIO34 kekal berfungsi semasa WiFi aktif (Lab 6).</p></div></div>
+<div class="row" style="height:824px"><img class="diagram" src="assets/diagrams/Lab3_Sensor_OLED.png" alt="Wiring diagram Lab 3: sensor tanah dan OLED"><div class="side"><p class="eyebrow">Lab 3 · Sambungan</p><h2>Tambah sensor tanah</h2><p>Penyambung 3 pin ke lajur <b>D34</b></p><p>G → GND · V → VCC · S → AOUT</p><p>JUMP pada <b>3.3V</b></p><p>OLED kekal seperti Lab 2</p><p class="warn">GPIO34 kekal berfungsi semasa WiFi aktif (Lab 6).</p></div></div>
 </section>
 <section id="lab3k">
 <p class="eyebrow">Lab 3 · Kalibrasi</p>
@@ -132,42 +132,43 @@
 
 </section>
 <section id="lab4d">
-<div class="row" style="height:824px"><img class="diagram" src="assets/diagrams/Lab4-6_Sistem_Siram_Lengkap.png" alt="Wiring diagram sistem siram lengkap"><div class="side"><p class="eyebrow">Lab 4–6 · Sambungan</p><h2>Sistem lengkap</h2><p>Relay: VCC → VIN · GND · IN → <b>D26</b></p><p>Adapter (+) → COM</p><p>NO → pam merah</p><p>Pam hitam → adapter (−)</p><p class="warn">Uji relay dahulu tanpa pam. Pengajar semak sebelum pam disambung.</p></div></div>
+<div class="row" style="height:824px"><img class="diagram" src="assets/diagrams/Lab4-6_Sistem_Siram_Lengkap.png" alt="Wiring diagram sistem siram lengkap"><div class="side"><p class="eyebrow">Lab 4–6 · Sambungan</p><h2>Sistem lengkap</h2><p>Pemacu NPN: SIG ← <b>D26 S</b>, GND ← D26 G, 5V ← blok 5V</p><p>Relay: VCC · IN1 · GND ← pemacu</p><p>Adapter (+) → COM</p><p>NO → pam merah</p><p>Pam hitam → adapter (−)</p><p class="warn">Uji relay dahulu tanpa pam. Pengajar semak sebelum pam disambung.</p></div></div>
 </section>
 <section id="lab4t">
 <p class="eyebrow">Lab 4 · Tugasan</p>
 <h2>Kawal pam dengan butang</h2>
-<div class="row"><div style="flex:1.6"><p class="prompt">Gabungkan dengan kod Lab 3. Tekan BOOT<br>(GPIO0) untuk hidup/matikan pam melalui<br>relay GPIO26. Papar &quot;POMPA: ON/OFF&quot;<br>dan peratus kelembapan di OLED.<br>Matikan pam automatik selepas 5 saat.<br>Guna millis(), bukan delay().</p></div><div class="side"><p class="num">K08 → K09</p><p class="ok"><b>Berjaya jika:</b> Air mengalir bila BOOT ditekan; pam mati sendiri selepas 5 s.</p><p class="warn">Pam <b>dalam air</b> sebelum dihidupkan.</p></div></div>
+<div class="row"><div style="flex:1.6"><p class="prompt">Gabungkan dengan kod Lab 3.<br>Bila butang BOOT (GPIO0) ditekan: pam ON<br>(GPIO26 HIGH) selama 3 saat, kemudian OFF.<br>Papar peratus dan &quot;PAM: ON/OFF&quot; di OLED.<br>Guna delay() supaya kod mudah difahami.</p></div><div class="side"><p class="num">K08 → K09</p><p class="ok"><b>Berjaya jika:</b> Tekan BOOT → air mengalir 3 s dan pam berhenti sendiri.</p><p class="warn">Pam <b>dalam air</b> sebelum dihidupkan.</p></div></div>
 </section>
 <section id="lab5">
 <p class="eyebrow">Lab 5 · 50 min · Pertengahan</p>
-<h2>Ambang &amp; histerisis</h2>
-<svg aria-label="Graf histerisis: kelembapan turun ke 30 peratus, pam ON, naik ke 60 peratus, pam OFF" width="1664" height="430" viewBox="0 0 1664 430">
+<h2>Ambang, siram sekejap &amp; rehat</h2>
+<svg aria-label="Graf: kelembapan turun ke 30 peratus, pam ON 3 saat, rehat 30 saat, kemudian semak semula" width="1664" height="430" viewBox="0 0 1664 430">
 <rect x="0" y="0" width="1664" height="430" fill="#FFFFFF" rx="16"/>
-<rect x="430" y="20" width="230" height="370" fill="#DCEBFA"/><rect x="1130" y="20" width="230" height="370" fill="#DCEBFA"/>
-<line x1="80" y1="110" x2="1620" y2="110" stroke="#2E8B57" stroke-width="3" stroke-dasharray="14 10"/>
+<rect x="470" y="20" width="60" height="370" fill="#DCEBFA"/><rect x="530" y="20" width="420" height="370" fill="#F1F1EC"/>
+<rect x="1150" y="20" width="60" height="370" fill="#DCEBFA"/><rect x="1210" y="20" width="400" height="370" fill="#F1F1EC"/>
 <line x1="80" y1="290" x2="1620" y2="290" stroke="#C27A12" stroke-width="3" stroke-dasharray="14 10"/>
-<polyline points="80,150 430,290 660,110 1130,290 1360,110 1620,210" fill="none" stroke="#14301F" stroke-width="7" stroke-linejoin="round"/>
-<text x="1630" y="100" font-size="26" fill="#2E8B57" text-anchor="end" font-family="Inter">60% → pam OFF</text>
-<text x="1630" y="330" font-size="26" fill="#C27A12" text-anchor="end" font-family="Inter">30% → pam ON</text>
-<text x="545" y="380" font-size="26" fill="#1E5FA8" text-anchor="middle" font-family="Inter">pam menyiram</text>
-<text x="1245" y="380" font-size="26" fill="#1E5FA8" text-anchor="middle" font-family="Inter">pam menyiram</text>
+<polyline points="80,170 470,290 530,230 950,250 1150,290 1210,200 1620,215" fill="none" stroke="#14301F" stroke-width="7" stroke-linejoin="round"/>
+<text x="1630" y="330" font-size="26" fill="#C27A12" text-anchor="end" font-family="Inter">30% → siram</text>
+<text x="500" y="380" font-size="24" fill="#1E5FA8" text-anchor="middle" font-family="Inter">pam 3 s</text>
+<text x="740" y="380" font-size="24" fill="#5B6660" text-anchor="middle" font-family="Inter">rehat 30 s</text>
+<text x="1180" y="380" font-size="24" fill="#1E5FA8" text-anchor="middle" font-family="Inter">pam 3 s</text>
+<text x="1410" y="380" font-size="24" fill="#5B6660" text-anchor="middle" font-family="Inter">rehat 30 s</text>
 <text x="80" y="50" font-size="26" fill="#44514A" font-family="Inter">Kelembapan tanah (%)</text>
 </svg>
-<p class="lead">Jika ON dan OFF pada nombor sama, relay akan hidup-mati tanpa henti. Jurang 30–60% menghalangnya.</p>
+<p class="lead">Siram 3 s, kemudian rehat 30 s supaya air sempat meresap. Tanpa rehat, pam hidup-mati tanpa henti.</p>
 
 </section>
 <section id="lab5l" class="dark">
 <p class="eyebrow">Lab 5 · Reka logik dahulu</p>
 <h2>AI tulis kod — anda tentukan logik</h2>
-<p class="prompt" style="background:#1E4230">JIKA kelembapan &lt; 30% DAN pam tidak rehat → hidupkan pam<br>JIKA kelembapan &gt; 60% ATAU pam sudah 5 s → matikan pam<br>SELEPAS pam mati → rehat 30 s<br>JIKA BOOT ditekan pendek → tukar AUTO / MANUAL<br>JIKA MANUAL dan BOOT ditekan lama → siram 3 s</p>
+<p class="prompt" style="background:#1E4230">JIKA kelembapan &lt; 30% → pam ON 3 s, kemudian OFF<br>SELEPAS menyiram → rehat 30 s (kiraan di OLED)<br>JIKA kelembapan ≥ 30% → pam kekal OFF<br>JIKA butang BOOT ditekan → siram manual 3 s</p>
 <p class="lead">Tulis peraturan anda dalam workbook sebelum membuka AI.</p>
 
 </section>
 <section id="lab5t">
 <p class="eyebrow">Lab 5 · Tugasan</p>
 <h2>Sistem siram automatik</h2>
-<div class="row"><div style="flex:1.6"><p class="prompt">Gabungkan semua kod menjadi sistem<br>siram automatik: &lt; 30% pam ON;<br>&gt; 60% ATAU 5 s pam OFF; rehat 30 s;<br>BOOT pendek = AUTO/MANUAL;<br>MANUAL + tekan lama 1 s = siram 3 s.<br>OLED: mod, %, pam, kiraan rehat.<br>Guna millis(), tiada delay() panjang.</p></div><div class="side"><p class="num">K10</p><p class="ok"><b>Berjaya jika:</b> Pam hidup &amp; berhenti sendiri, rehat 30 s dipatuhi.</p><p>Uji: cabut sensor (kering) → cucuk ke tanah basah.</p></div></div>
+<div class="row"><div style="flex:1.6"><p class="prompt">Ubah kod menjadi siram automatik.<br>Kalibrasi: KERING [NILAI], BASAH [NILAI].<br>1. Setiap 1 s baca % dan papar di OLED.<br>2. Jika &lt; 30%: pam ON 3 s, kemudian OFF.<br>3. Selepas siram: REHAT 30 s (kiraan di OLED).<br>4. BOOT ditekan: siram manual 3 s.<br>Guna delay(), if/else dan for sahaja.</p></div><div class="side"><p class="num">K10</p><p class="ok"><b>Berjaya jika:</b> Pam siram 3 s bila kering, kemudian rehat 30 s.</p><p>Uji: cabut sensor (kering) → cucuk ke tanah basah.</p></div></div>
 </section>
 <section id="lab6" class="accent">
 <p class="eyebrow">Lab 6 · 60 min · Lanjutan</p>
@@ -178,7 +179,7 @@
 <section id="lab6a">
 <p class="eyebrow">Lab 6A · Telefon</p>
 <h2>Dashboard di telefon anda</h2>
-<div class="row"><div style="flex:1.6"><p class="prompt">Tambah WiFi pada kod Lab 5.<br>SSID: &quot;[NAMA WIFI]&quot;, kata laluan &quot;[...]&quot;.<br>Bina web server: halaman mesra telefon<br>papar %, pam, mod - kemas kini 2 s.<br>Butang &quot;SIRAM SEKARANG&quot; &amp; &quot;TUKAR MOD&quot;.<br>Papar alamat IP di OLED.</p></div><div class="side"><p class="num">K11</p><p class="ok"><b>Berjaya jika:</b> Buka IP di telefon; butang berfungsi.</p><p class="warn">Telefon mesti di WiFi yang sama. ESP32 hanya 2.4 GHz.</p></div></div>
+<div class="row"><div style="flex:1.6"><p class="prompt">Tambah WiFi &amp; halaman web pada kod Lab 5.<br>WiFi: &quot;[NAMA WIFI]&quot;, kata laluan &quot;[...]&quot;.<br>Guna library WebServer (bukan Async).<br>Papar % dan pam; refresh sendiri 5 s (meta refresh).<br>Butang &quot;SIRAM SEKARANG&quot; → /siram (3 s).<br>Papar alamat IP di OLED.</p></div><div class="side"><p class="num">K11</p><p class="ok"><b>Berjaya jika:</b> Buka IP di telefon; butang berfungsi.</p><p class="warn">Telefon mesti di WiFi yang sama. ESP32 hanya 2.4 GHz.</p></div></div>
 </section>
 <section id="lab6b">
 <p class="eyebrow">Lab 6B · MQTT</p>
@@ -190,7 +191,7 @@
 <section id="lab6bt">
 <p class="eyebrow">Lab 6B · Tugasan</p>
 <h2>Sertai dashboard kelas</h2>
-<div class="row"><div style="flex:1.6"><p class="prompt">Tambah MQTT (PubSubClient).<br>Broker: [IP], port 1883. Kit saya: [07].<br>Publish setiap 5 s: kelas/07/kelembapan,<br>kelas/07/pam, kelas/07/mod.<br>Last Will: kelas/07/status = offline.<br>Subscribe kelas/07/arahan:<br>SIRAM / STOP / AUTO / MANUAL.</p></div><div class="side"><p class="num">K12</p><p class="ok"><b>Berjaya jika:</b> Kit anda muncul di projektor dan bertindak balas kepada arahan.</p><p>Kemuncak: <b>SEMUA KIT → SIRAM</b>.</p></div></div>
+<div class="row"><div style="flex:1.6"><p class="prompt">Tambah MQTT (PubSubClient). Broker: [IP], port 1883,<br>user &amp; kata laluan [dari papan putih]. Kit saya: [07].<br>Publish setiap 5 s: kelas/07/kelembapan (nombor),<br>kelas/07/pam (ON/OFF), kelas/07/mod (AUTO/MANUAL).<br>Last Will: kelas/07/status = offline (retained).<br>Subscribe kelas/07/arahan:<br>SIRAM / STOP / AUTO / MANUAL.</p></div><div class="side"><p class="num">K12</p><p class="ok"><b>Berjaya jika:</b> Kit anda muncul di projektor dan bertindak balas kepada arahan.</p><p>Kemuncak: <b>SEMUA KIT → SIRAM</b>.</p></div></div>
 </section>
 <section id="lab7">
 <p class="eyebrow">Lab 7 · 45 min · Pendedahan industri</p>
@@ -216,7 +217,7 @@
 <section id="pameran" class="dark">
 <p class="eyebrow">15:20 · Pameran</p>
 <h2>Demo 1 minit + 1 soalan</h2>
-<div class="grid2"><ul class="list"><li>Kenapa pam tidak disambung terus ke ESP32?</li><li>Kenapa OFF pada 60% dan bukan 30%?</li><li>Kenapa sensor perlu kalibrasi?</li><li>Apa beza publish dan subscribe?</li></ul><ul class="list"><li>Apa fungsi SDA dan SCL?</li><li>Kenapa millis() dan bukan delay()?</li><li>Bila pilih LoRaWAN?</li><li>Apa yang AI tidak boleh buat untuk anda?</li></ul></div>
+<div class="grid2"><ul class="list"><li>Kenapa pam tidak disambung terus ke ESP32?</li><li>Kenapa pam rehat 30 s selepas menyiram?</li><li>Kenapa sensor perlu kalibrasi?</li><li>Apa beza publish dan subscribe?</li></ul><ul class="list"><li>Apa fungsi SDA dan SCL?</li><li>Kenapa relay perlu transistor pemacu?</li><li>Bila pilih LoRaWAN?</li><li>Apa yang AI tidak boleh buat untuk anda?</li></ul></div>
 
 </section>
 <section id="refleksi" class="accent">

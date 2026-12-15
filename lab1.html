@@ -10,18 +10,18 @@
 <main class=""><p class="eb">30 min · Asas</p><h1>Lab 1 — LED berkelip &amp; Serial Monitor</h1><p><strong>Objektif:</strong> upload kod pertama, faham output digital (ON/OFF) dan guna Serial Monitor.</p>
 <p><strong>Konsep:</strong> pin GPIO boleh mengeluarkan 3.3V (<strong>HIGH</strong>) atau 0V (<strong>LOW</strong>). Bahagian <code>setup()</code> dijalankan sekali; <code>loop()</code> berulang tanpa henti.</p>
 <p><strong>Sambungan:</strong> tiada wayar. Sambung kabel USB-C sahaja. LED biru dalaman berada di GPIO2.</p>
-<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K02"><div class="card-head"><span class="badge">K02</span><h3>Lab 1 · LED berkelip</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Buat kod yang membuat LED di GPIO2 berkelip setiap 1 saat.
+<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K02"><div class="card-head"><span class="badge">K02</span><h3>Lab 1 · LED berkelip</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tulis kod: LED dalaman di GPIO2 ON selama 1 saat, kemudian OFF selama 1 saat, berulang.
 Setiap kali LED bertukar, cetak &quot;LED ON&quot; atau &quot;LED OFF&quot; ke Serial Monitor.
 </code></pre></div>
-<p><strong>Berjaya jika:</strong> LED biru berkelip dan mesej muncul di Serial Monitor.</p></div><div class="card-prompt" id="K03"><div class="card-head"><span class="badge">K03</span><h3>Lab 1 · Cabaran butang</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Ubah kod tadi. Bila butang BOOT (GPIO0) ditekan, tukar kelajuan kelipan
-antara 1 saat dan 0.2 saat. Gunakan millis(), bukan delay(),
-supaya butang sentiasa dibaca.
+<p><strong>Berjaya jika:</strong> LED biru berkelip dan mesej muncul di Serial Monitor (115200).</p></div><div class="card-prompt" id="K03"><div class="card-head"><span class="badge">K03</span><h3>Lab 1 · Cabaran butang</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Ubah kod tadi. Jika butang BOOT (GPIO0) sedang ditekan, LED berkelip laju (0.2 saat).
+Jika butang tidak ditekan, LED berkelip perlahan (1 saat).
+Cetak &quot;LAJU&quot; atau &quot;PERLAHAN&quot; ke Serial Monitor. Kekalkan kod semudah mungkin.
 </code></pre></div>
-<p><strong>Berjaya jika:</strong> setiap tekanan BOOT menukar kelajuan.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab1_Blink">simulasi Wokwi Lab 1</a>.</div><h2>Semakan</h2>
+<p><strong>Berjaya jika:</strong> tahan BOOT, LED berkelip laju; lepas BOOT, LED kembali perlahan.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab1_Blink">simulasi Wokwi Lab 1</a>.</div><h2>Semakan</h2>
 <ul>
 <li class="task"><input type="checkbox"> LED biru di papan berkelip setiap 1 saat</li>
 <li class="task"><input type="checkbox"> Mesej “LED ON / LED OFF” muncul di Serial Monitor</li>
-<li class="task"><input type="checkbox"> Cabaran: butang BOOT menukar kelajuan kelipan</li>
+<li class="task"><input type="checkbox"> Cabaran: LED berkelip laju bila butang BOOT ditahan</li>
 </ul>
 <h2>Soalan</h2>
 <ol>

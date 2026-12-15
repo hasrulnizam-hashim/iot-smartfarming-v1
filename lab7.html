@@ -10,31 +10,32 @@
 <main class=""><p class="eb">45 min · Industri</p><h1>Lab 7 — Stesen IoT industri</h1><p><strong>Objektif:</strong> melihat bagaimana sistem yang sama dibina di kilang dan ladang sebenar, dan belajar memberi AI dokumentasi peranti sebagai konteks.</p>
 <p><strong>Cara kerja:</strong> kumpulan anda bergilir ke 3 stesen, 15 minit setiap satu. Seorang wakil menaip prompt; yang lain menyemak sambungan dan keputusan.</p>
 <p><strong>Pengajaran utama:</strong> jika AI tidak kenal sesuatu peranti, <strong>tampal jadual register atau manual</strong> ke dalam prompt.</p>
-<h2>Kad stesen</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K13"><div class="card-head"><span class="badge">K13</span><h3>Stesen A · ESP32 Modbus RS485</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Saya ada ESP32 dan modul TTL-RS485 (TX GPIO17, RX GPIO16, guna Serial2).
+<h2>Kad stesen</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K13"><div class="card-head"><span class="badge">K13</span><h3>Stesen A · ESP32 Modbus RS485</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Saya guna ESP32 dan modul TTL-RS485 (auto-direction) pada Serial2: RX GPIO16, TX GPIO17.
 Peranti: Waveshare Modbus RTU IO 8CH, alamat 1, 9600 baud, 8N1.
 Dari jadual register peranti:
-- DO1-DO8 = coil 0x0000-0x0007, fungsi 05 (tulis satu coil)
+- DO1 = coil 0x0000, fungsi 05 (tulis satu coil)
 - DI1-DI8 = discrete input 0x0000-0x0007, fungsi 02
-Guna library ModbusMaster. Baca kelembapan tanah GPIO34
-(kering [NILAI], basah [NILAI]); jika &lt; 30% hidupkan DO1, jika &gt; 60% matikan DO1.
-Baca juga DI1-DI8 setiap 1 saat dan cetak ke Serial Monitor.
-Paparkan kod ralat Modbus jika komunikasi gagal.
+Guna library &quot;ModbusMaster&quot; (oleh Doc Walker). Tulis kod yang mudah:
+1. Setiap 2 saat, baca kelembapan tanah di GPIO34 (KERING [NILAI], BASAH [NILAI]) dan tukar ke %.
+2. Jika kurang daripada 30%, hidupkan DO1. Jika 30% atau lebih, matikan DO1.
+3. Baca DI1-DI8 dan cetak ke Serial Monitor, contoh: DI: 1 0 0 0 0 0 0 0
+4. Jika komunikasi gagal, cetak &quot;Modbus gagal, kod ralat: &quot; dan nombor ralat.
 </code></pre></div>
-<p><strong>Berjaya jika:</strong> DO1 menyala bila sensor kering. Tiada respons? Tukar A/B atau TX/RX.</p></div><div class="card-prompt" id="K14"><div class="card-head"><span class="badge">K14</span><h3>Stesen B · Decoder LoRaWAN</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Peranti LoRaWAN saya (Dragino RS485-LN) menghantar payload hex ini:
+<p><strong>Berjaya jika:</strong> DO1 menyala bila sensor kering. Tiada respons? Tukar wayar A/B, atau TXD/RXD.</p></div><div class="card-prompt" id="K14"><div class="card-head"><span class="badge">K14</span><h3>Stesen B · Decoder LoRaWAN</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Peranti LoRaWAN saya (Dragino RS485-LN) menghantar payload hex ini:
 [SALIN PAYLOAD DARI CHIRPSTACK]
 Byte [NOMBOR BYTE] ialah status DI1-DI8 Waveshare (setiap bit = satu input, bit 0 = DI1).
-Tulis fungsi decodeUplink(input) JavaScript untuk ChirpStack v4 yang menukar
-payload kepada {DI1: true/false, ... DI8: true/false}.
+Tulis fungsi JavaScript decodeUplink(input) yang mudah untuk ChirpStack v4.
+input.bytes ialah senarai byte. Kembalikan { data: { DI1: true/false, ..., DI8: true/false } }.
 Terangkan setiap baris dengan bahasa mudah.
 </code></pre></div>
-<p><strong>Berjaya jika:</strong> decoder menunjukkan DI yang betul selepas suis ditukar.</p></div><div class="card-prompt" id="K15"><div class="card-head"><span class="badge">K15</span><h3>Stesen C · Flow Node-RED Modbus</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Jana flow Node-RED (format JSON untuk import) menggunakan node-red-contrib-modbus
-dan node-red-dashboard:
-- Port serial RS485 [PORT DARI PETUGAS], 9600 8N1, peranti alamat 1.
-- Baca discrete input 0-7 setiap 1 saat dan paparkan 8 lampu status di dashboard.
-- Satu suis dashboard untuk menulis coil 0 (DO1).
-Terangkan fungsi setiap nod.
+<p><strong>Berjaya jika:</strong> decoder menunjukkan DI yang betul selepas suis ditukar.</p></div><div class="card-prompt" id="K15"><div class="card-head"><span class="badge">K15</span><h3>Stesen C · Flow Node-RED Modbus</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Saya pelajar baru Node-RED. Terangkan langkah demi langkah, TANPA kod JSON,
+cara membina flow ini guna nod &quot;node-red-contrib-modbus&quot; dan &quot;node-red-dashboard&quot;:
+- Sambungan Modbus RTU serial: port [PORT DARI PETUGAS], 9600 baud, 8N1, alamat peranti 1.
+- Baca discrete input 0 hingga 7 (fungsi 02) setiap 1 saat dan papar 8 lampu status di dashboard.
+- Satu suis di dashboard untuk menulis coil 0 (DO1, fungsi 05).
+Untuk setiap nod, beritahu nama nod dan tetapan yang perlu diisi.
 </code></pre></div>
-<p><strong>Berjaya jika:</strong> lampu DI muncul di dashboard dan suis menghidupkan DO1.</p></div></div><h2>Aktiviti stesen</h2><h3>Stesen A — ESP32 Modbus RS485 (kad K13)</h3>
+<p><strong>Berjaya jika:</strong> lampu DI muncul di dashboard dan suis menghidupkan DO1. Petugas stesen ada flow siap sebagai rujukan.</p></div></div><h2>Aktiviti stesen</h2><h3>Stesen A — ESP32 Modbus RS485 (kad K13)</h3>
 <p>ESP32 → modul TTL-RS485 → Waveshare IO 8CH. Sambungan: D17 V → VCC, D17 S (TX2) → TXD, D16 S (RX2) → RXD, D16 G → GND. Rujuk diagram Lab 7A di bawah.</p>
 <figure><a href="assets/diagrams/Lab7A_Stesen_Modbus_RS485.png" target="_blank"><img src="assets/diagrams/Lab7A_Stesen_Modbus_RS485.png" alt="Wiring diagram Lab 7 Stesen A — Modbus RS485" loading="lazy"></a><figcaption>Wiring diagram Lab 7 Stesen A — Modbus RS485 · klik untuk besarkan</figcaption></figure>
 

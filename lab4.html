@@ -19,22 +19,20 @@
 </ol>
 <figure><a href="assets/diagrams/Lab4-6_Sistem_Siram_Lengkap.png" target="_blank"><img src="assets/diagrams/Lab4-6_Sistem_Siram_Lengkap.png" alt="Wiring diagram Lab 4–6 — sistem siram lengkap" loading="lazy"></a><figcaption>Wiring diagram Lab 4–6 — sistem siram lengkap · klik untuk besarkan</figcaption></figure>
 
-<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K08"><div class="card-head"><span class="badge">K08</span><h3>Lab 4 · Uji relay (tanpa pam)</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Hidupkan relay di GPIO26 selama 2 saat, kemudian matikan 2 saat, berulang.
-Cetak &quot;RELAY ON&quot;/&quot;RELAY OFF&quot; ke Serial Monitor.
+<h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K08"><div class="card-head"><span class="badge">K08</span><h3>Lab 4 · Uji relay (tanpa pam)</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tulis kod: relay di GPIO26 ON (HIGH) selama 2 saat, kemudian OFF (LOW) selama 2 saat, berulang.
+Cetak &quot;RELAY ON&quot; atau &quot;RELAY OFF&quot; ke Serial Monitor.
 </code></pre></div>
-<p><strong>Berjaya jika:</strong> relay berbunyi klik dan LED pada modul relay menyala. Terbalik? Beritahu AI “relay saya aktif LOW” atau tukar jumper.</p></div><div class="card-prompt" id="K09"><div class="card-head"><span class="badge">K09</span><h3>Lab 4 · Kawalan pam manual</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Gabungkan dengan kod Lab 3. Tekan butang BOOT (GPIO0) untuk menghidupkan/mematikan
-pam melalui relay GPIO26.
-Paparkan &quot;POMPA: ON/OFF&quot; dan peratus kelembapan di OLED.
-Untuk keselamatan, matikan pam secara automatik selepas 5 saat walaupun butang
-tidak ditekan semula. Gunakan millis(), bukan delay(), supaya bacaan sensor
-tidak tergendala.
+<p><strong>Berjaya jika:</strong> relay berbunyi klik dan LED pada modul relay menyala ikut mesej. Terbalik atau tiada klik? Semak wayar papan pemacu NPN dan panggil pengajar. Jangan ubah logik kod.</p></div><div class="card-prompt" id="K09"><div class="card-head"><span class="badge">K09</span><h3>Lab 4 · Siram manual dengan butang</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Gabungkan dengan kod Lab 3 (peratus kelembapan di OLED).
+Bila butang BOOT (GPIO0) ditekan: hidupkan pam (GPIO26 HIGH) selama 3 saat, kemudian matikan.
+Paparkan peratus kelembapan dan &quot;PAM: ON&quot; atau &quot;PAM: OFF&quot; di OLED.
+Guna delay() supaya kod mudah difahami.
 </code></pre></div>
-<p><strong>Berjaya jika:</strong> air mengalir bila BOOT ditekan dan pam mati sendiri selepas 5 saat.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab4_Relay_Pam">simulasi Wokwi Lab 4</a>.</div><h2>Semakan</h2>
+<p><strong>Berjaya jika:</strong> tekan BOOT, air mengalir 3 saat dan pam berhenti sendiri.</p></div></div><div class="note">Mahu uji dahulu tanpa perkakasan? Gunakan litar <a href="wokwi.html#Lab4_Relay_Pam">simulasi Wokwi Lab 4</a>.</div><h2>Semakan</h2>
 <ul>
 <li class="task"><input type="checkbox"> Relay berbunyi klik mengikut arahan (K08)</li>
 <li class="task"><input type="checkbox"> Pengajar sudah menyemak litar pam</li>
-<li class="task"><input type="checkbox"> Air mengalir bila BOOT ditekan, berhenti bila ditekan semula</li>
-<li class="task"><input type="checkbox"> Pam mati sendiri selepas 5 saat</li>
+<li class="task"><input type="checkbox"> Air mengalir 3 saat bila BOOT ditekan</li>
+<li class="task"><input type="checkbox"> Pam berhenti sendiri tanpa perlu menekan apa-apa</li>
 </ul>
 <h2>Soalan</h2>
 <ol>
