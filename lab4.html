@@ -11,7 +11,7 @@
 <p><strong>Konsep:</strong> pin ESP32 hanya 3.3V dengan arus sangat kecil — tidak cukup untuk pam. <strong>Relay</strong> ialah suis elektrik yang “ditekan” oleh ESP32. Terminal relay: <strong>COM</strong> (biasa), <strong>NO</strong> (bersambung bila relay ON), <strong>NC</strong> (bersambung bila relay OFF).</p>
 <p><strong>Sambungan:</strong> rujuk diagram Lab 4–6 di bawah.</p>
 <ol>
-<li>Relay dipacu melalui <strong>papan pemacu NPN</strong> (Q1 S8050, R1 1kΩ, R2 10kΩ): GPIO26 → SIG, VIN → 5V, GND → GND; OUT → relay IN, 5V/GND → relay DC+/DC-. Jumper relay: <strong>L</strong>. GPIO26 HIGH = relay ON.</li>
+<li>Relay (VCC/IN1/GND) dipacu melalui <strong>papan pemacu NPN</strong> (Q1 S8050, R1 1kΩ, R2 10kΩ): D26 S → SIG, D26 G → GND, <strong>blok kuasa 5V</strong> → 5V (bukan baris V); OUT → IN1, 5V → VCC, GND → GND. Uji dahulu: IN1 disentuh ke GND → klik = aktif LOW. GPIO26 HIGH = relay ON.</li>
 <li>Uji relay dahulu <strong>tanpa pam</strong> (kad K08) — dengar bunyi klik.</li>
 <li>Cabut USB. Adapter 5V (+) → relay COM; relay NO → pam merah; pam hitam → adapter (−).</li>
 <li>Letak pam <strong>dalam cawan air</strong> dan hujung paip di bekas tanah.</li>

@@ -48,7 +48,7 @@ Sambungan tetap saya:
 - LED dalaman: GPIO2, butang BOOT: GPIO0
 - OLED SSD1306 128x64 I2C (alamat 0x3C): SDA GPIO21, SCL GPIO22
 - Sensor kelembapan tanah kapasitif: AOUT ke GPIO34
-- Modul relay 5V (jumper L) dipacu transistor NPN S8050: GPIO26 → R1 1k → base; HIGH = relay ON, mengawal pam air 5V
+- Modul relay 5V (VCC/IN1/GND, aktif LOW) dipacu transistor NPN S8050 dari GPIO26; GPIO26 HIGH = relay ON, mengawal pam air 5V
 Peraturan untuk setiap jawapan:
 1. Beri kod LENGKAP dalam satu fail .ino, sedia untuk upload.
 2. Letak komen ringkas dalam Bahasa Melayu.
