@@ -9,6 +9,92 @@
 <div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html" class="on">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
 <main class=""><p class="eb">40 min · Pertengahan</p><h1>Lab 4 — Relay &amp; pam air</h1><p><strong>Objektif:</strong> mengawal pam menggunakan relay.</p>
 <p><strong>Konsep:</strong> pin ESP32 hanya 3.3V dengan arus sangat kecil — tidak cukup untuk pam. <strong>Relay</strong> ialah suis elektrik yang “ditekan” oleh ESP32. Terminal relay: <strong>COM</strong> (biasa), <strong>NO</strong> (bersambung bila relay ON), <strong>NC</strong> (bersambung bila relay OFF).</p>
+<h3>Komponen diperlukan</h3>
+<p>Tunjuk dan semak komponen ini sebelum mula. <span class="baru">Baru</span> = komponen yang pertama kali digunakan dalam lab ini.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th class="chk">✓</th>
+<th>Komponen</th>
+<th>Bil.</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>ESP32 DevKit V1 + Expansion Board 30P</td>
+<td>1</td>
+<td>JUMP pada 3.3V</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Kabel USB-C (kabel data, bukan kabel cas sahaja)</td>
+<td>1</td>
+<td>Kuasa + upload kod</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Laptop dengan Arduino IDE dan akaun Google (Gemini)</td>
+<td>1</td>
+<td>Tulis prompt &amp; upload kod</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>OLED 0.96" I2C (SSD1306)</td>
+<td>1</td>
+<td>Dari Lab 2</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Sensor kelembapan tanah kapasitif + kabel 3 pin</td>
+<td>1</td>
+<td>Dari Lab 3</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Papan pemacu NPN (S8050/2N2222, perintang 1kΩ &amp; 10kΩ)</td>
+<td>1</td>
+<td><span class="baru">Baru</span> · antara D26 dan relay</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Relay 1-channel 5V (VCC/IN1/GND)</td>
+<td>1</td>
+<td><span class="baru">Baru</span></td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Pam air mini 5V + paip 1 m</td>
+<td>1</td>
+<td><span class="baru">Baru</span> · mesti terendam dalam air</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Adapter 5V 2A</td>
+<td>1</td>
+<td><span class="baru">Baru</span> · bekalan kuasa pam</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Jumper wire F/F dan M/F</td>
+<td>6–8</td>
+<td><span class="baru">Baru</span> · pemacu, relay &amp; pam</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Bekas air + polibeg/bekas tanah</td>
+<td>1 set</td>
+<td><span class="baru">Baru</span> · tempat pam &amp; hujung paip</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Tuala/kain lap</td>
+<td>1</td>
+<td><span class="baru">Baru</span> · keselamatan air</td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>Sambungan:</strong> rujuk diagram Lab 4–6 di bawah.</p>
 <ol>
 <li>Relay (VCC/IN1/GND) dipacu melalui <strong>papan pemacu NPN</strong> (Q1 S8050, R1 1kΩ, R2 10kΩ): D26 S → SIG, D26 G → GND, <strong>blok kuasa 5V</strong> → 5V (bukan baris V); OUT → IN1, 5V → VCC, GND → GND. Uji dahulu: IN1 disentuh ke GND → klik = aktif LOW. GPIO26 HIGH = relay ON.</li>

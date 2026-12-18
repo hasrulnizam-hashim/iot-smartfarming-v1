@@ -7,6 +7,10 @@
     if(st['c'+i])c.checked=true;
     c.addEventListener('change',function(){var d=load();d['c'+i]=c.checked;save(d)});
   });
+  document.querySelectorAll('td.chk input').forEach(function(c,i){
+    if(st['k'+i])c.checked=true;
+    c.addEventListener('change',function(){var d=load();d['k'+i]=c.checked;save(d)});
+  });
   document.querySelectorAll('textarea').forEach(function(t,i){
     if(st['t'+i])t.value=st['t'+i];
     t.addEventListener('input',function(){var d=load();d['t'+i]=t.value;save(d)});

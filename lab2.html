@@ -9,6 +9,50 @@
 <div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html" class="on">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
 <main class=""><p class="eb">40 min · Asas</p><h1>Lab 2 — Paparan OLED</h1><p><strong>Objektif:</strong> sambung modul pertama dan paparkan teks serta nombor pada skrin.</p>
 <p><strong>Konsep:</strong> OLED berkomunikasi melalui <strong>I2C</strong> — hanya dua wayar data: <strong>SDA</strong> (data) dan <strong>SCL</strong> (jam). Setiap peranti I2C ada alamat; OLED ini biasanya <code>0x3C</code>. OLED disambung ke <strong>3V3, bukan 5V</strong>.</p>
+<h3>Komponen diperlukan</h3>
+<p>Tunjuk dan semak komponen ini sebelum mula. <span class="baru">Baru</span> = komponen yang pertama kali digunakan dalam lab ini.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th class="chk">✓</th>
+<th>Komponen</th>
+<th>Bil.</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>ESP32 DevKit V1 + Expansion Board 30P</td>
+<td>1</td>
+<td>JUMP pada 3.3V</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Kabel USB-C (kabel data, bukan kabel cas sahaja)</td>
+<td>1</td>
+<td>Kuasa + upload kod</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Laptop dengan Arduino IDE dan akaun Google (Gemini)</td>
+<td>1</td>
+<td>Tulis prompt &amp; upload kod</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>OLED 0.96" I2C (SSD1306)</td>
+<td>1</td>
+<td><span class="baru">Baru</span> · alamat 0x3C</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Jumper wire F/F</td>
+<td>4</td>
+<td><span class="baru">Baru</span> · GND, VCC, SCL, SDA</td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>Sambungan:</strong> OLED ke <strong>header I2C</strong> pada expansion board: GND → GND, VCC → VCC, SCL → D22, SDA → D21 (jumper F/F). Pastikan <strong>JUMP pada 3.3V</strong>. Rujuk diagram Lab 2 di bawah.</p>
 <figure><a href="assets/diagrams/Lab2_OLED.png" target="_blank"><img src="assets/diagrams/Lab2_OLED.png" alt="Wiring diagram Lab 2 — OLED I2C" loading="lazy"></a><figcaption>Wiring diagram Lab 2 — OLED I2C · klik untuk besarkan</figcaption></figure>
 

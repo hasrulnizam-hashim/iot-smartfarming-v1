@@ -87,3 +87,6 @@ footer{margin-top:40px;font-size:.8rem;color:var(--muted)}
 .deck h1,.deck h2,.deck h3{border:0;padding:0;margin:0}
 .deck table{border-radius:0}
 .deck ul{margin:0}
+
+.chk{width:40px;text-align:center}.chk input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+.baru{display:inline-block;background:#fff1d6;color:#8a4b00;border:1px solid #f0c987;border-radius:999px;padding:0 8px;font-size:.82em;font-weight:700;margin-right:4px}

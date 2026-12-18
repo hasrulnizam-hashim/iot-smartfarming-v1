@@ -10,6 +10,86 @@
 <main class=""><p class="eb">45 min · Industri</p><h1>Lab 7 — Stesen IoT industri</h1><p><strong>Objektif:</strong> melihat bagaimana sistem yang sama dibina di kilang dan ladang sebenar, dan belajar memberi AI dokumentasi peranti sebagai konteks.</p>
 <p><strong>Cara kerja:</strong> kumpulan anda bergilir ke 3 stesen, 15 minit setiap satu. Seorang wakil menaip prompt; yang lain menyemak sambungan dan keputusan.</p>
 <p><strong>Pengajaran utama:</strong> jika AI tidak kenal sesuatu peranti, <strong>tampal jadual register atau manual</strong> ke dalam prompt.</p>
+<h3>Komponen diperlukan</h3>
+<p>Komponen industri disediakan di setiap stesen. Semak dahulu sebelum mula. Semua komponen Lab 7 adalah <strong>Baru</strong> kecuali kit ESP32 anda.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stesen</th>
+<th>Komponen</th>
+<th>Bil.</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>ESP32 + Expansion Board 30P, kabel USB-C, laptop</td>
+<td>1 set</td>
+<td>Kit anda sendiri</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Modul TTL-RS485</td>
+<td>1</td>
+<td>D17 (TX2), D16 (RX2)</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Waveshare Modbus RTU IO 8CH + bekalan kuasanya</td>
+<td>1</td>
+<td>Disediakan di stesen</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Wayar RS485 (A, B) + jumper F/F</td>
+<td>1 set</td>
+<td>A ke A, B ke B</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Waveshare Modbus RTU IO 8CH</td>
+<td>1</td>
+<td>Disediakan di stesen</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Dragino RS485-LN (nod LoRaWAN)</td>
+<td>1</td>
+<td>Baca IO melalui RS485</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Gateway LoRaWAN Dragino LPS8v2</td>
+<td>1</td>
+<td>Hantar data ke ChirpStack</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Laptop/telefon untuk buka ChirpStack</td>
+<td>1</td>
+<td>Lihat paket uplink</td>
+</tr>
+<tr>
+<td>C</td>
+<td>IRIV PiControl (komputer industri)</td>
+<td>1</td>
+<td>Menjalankan Node-RED</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Waveshare Modbus RTU IO 8CH</td>
+<td>1</td>
+<td>Disambung melalui RS485</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Laptop/telefon untuk buka dashboard Node-RED</td>
+<td>1</td>
+<td>Rangkaian kelas</td>
+</tr>
+</tbody>
+</table></div>
 <h2>Kad stesen</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K13"><div class="card-head"><span class="badge">K13</span><h3>Stesen A · ESP32 Modbus RS485</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Saya guna ESP32 dan modul TTL-RS485 (auto-direction) pada Serial2: RX GPIO16, TX GPIO17.
 Peranti: Waveshare Modbus RTU IO 8CH, alamat 1, 9600 baud, 8N1.
 Dari jadual register peranti:

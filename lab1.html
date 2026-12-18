@@ -9,6 +9,38 @@
 <div class="wrap"><aside class="side"><nav><a href="index.html">Laman utama</a><a href="persediaan.html">Persediaan</a><a href="vibe-coding.html">Asas vibe coding</a><a href="lab1.html" class="on">Lab 1 · LED berkelip &amp; Serial Monitor</a><a href="lab2.html">Lab 2 · Paparan OLED</a><a href="lab3.html">Lab 3 · Sensor kelembapan tanah</a><a href="lab4.html">Lab 4 · Relay &amp; pam air</a><a href="lab5.html">Lab 5 · Sistem siram automatik</a><a href="lab6.html">Lab 6 · IoT: dashboard telefon &amp; MQTT kelas</a><a href="lab7.html">Lab 7 · Stesen IoT industri</a><a href="refleksi.html">Refleksi</a><a href="prompt-cards.html">AI Prompt Cards</a><a href="slides.html">Slide</a><a href="wokwi.html">Simulasi Wokwi</a><a href="muat-turun.html">Muat turun</a></nav></aside>
 <main class=""><p class="eb">30 min · Asas</p><h1>Lab 1 — LED berkelip &amp; Serial Monitor</h1><p><strong>Objektif:</strong> upload kod pertama, faham output digital (ON/OFF) dan guna Serial Monitor.</p>
 <p><strong>Konsep:</strong> pin GPIO boleh mengeluarkan 3.3V (<strong>HIGH</strong>) atau 0V (<strong>LOW</strong>). Bahagian <code>setup()</code> dijalankan sekali; <code>loop()</code> berulang tanpa henti.</p>
+<h3>Komponen diperlukan</h3>
+<p>Tunjuk dan semak komponen ini sebelum mula. <span class="baru">Baru</span> = komponen yang pertama kali digunakan dalam lab ini.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th class="chk">✓</th>
+<th>Komponen</th>
+<th>Bil.</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>ESP32 DevKit V1 + Expansion Board 30P</td>
+<td>1</td>
+<td><span class="baru">Baru</span> · JUMP pada 3.3V</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Kabel USB-C (kabel data, bukan kabel cas sahaja)</td>
+<td>1</td>
+<td><span class="baru">Baru</span> · Kuasa + upload kod</td>
+</tr>
+<tr>
+<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
+<td>Laptop dengan Arduino IDE dan akaun Google (Gemini)</td>
+<td>1</td>
+<td><span class="baru">Baru</span> · Tulis prompt &amp; upload kod</td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>Sambungan:</strong> tiada wayar. Sambung kabel USB-C sahaja. LED biru dalaman berada di GPIO2.</p>
 <h2>AI Prompt Cards</h2><p>Pastikan <a href="vibe-coding.html#K01">K01</a> sudah ditampal di awal chat. Tukar teks dalam [kurungan] kepada maklumat anda.</p><div class="cards"><div class="card-prompt" id="K02"><div class="card-head"><span class="badge">K02</span><h3>Lab 1 · LED berkelip</h3></div><div class="prompt"><button class="copy" type="button">Salin</button><pre><code>Tulis kod: LED dalaman di GPIO2 ON selama 1 saat, kemudian OFF selama 1 saat, berulang.
 Setiap kali LED bertukar, cetak &quot;LED ON&quot; atau &quot;LED OFF&quot; ke Serial Monitor.
