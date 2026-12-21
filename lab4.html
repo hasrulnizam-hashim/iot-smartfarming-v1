@@ -59,21 +59,15 @@
 </tr>
 <tr>
 <td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
-<td>Transistor NPN S8050 (atau 2N2222)</td>
+<td>Transistor NPN 2N3904</td>
 <td>1</td>
 <td><span class="baru">Baru</span> · suis untuk IN1 relay</td>
 </tr>
 <tr>
 <td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
-<td>Perintang 1kΩ (perang-hitam-merah) &amp; 10kΩ (perang-hitam-oren)</td>
-<td>1 + 1</td>
-<td><span class="baru">Baru</span> · R1 &amp; R2</td>
-</tr>
-<tr>
-<td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
-<td>Wayar jumper pendek (1 merah, 3 hitam, 1 hijau)</td>
-<td>5</td>
-<td><span class="baru">Baru</span> · sambungan atas breadboard</td>
+<td>Perintang 1kΩ (perang-hitam-merah)</td>
+<td>1</td>
+<td><span class="baru">Baru</span> · R1, antara GPIO26 dan base</td>
 </tr>
 <tr>
 <td class="chk"><input type="checkbox" aria-label="Komponen ada"></td>
@@ -127,40 +121,21 @@
 </thead>
 <tbody>
 <tr>
-<td>Q1 S8050 (muka rata ke arah baris j)</td>
+<td>Q1 2N3904 (muka rata ke arah baris j)</td>
 <td>E = 6f, B = 7f, C = 8f</td>
 <td>suis IN1 relay</td>
 </tr>
 <tr>
 <td>R1 1kΩ</td>
-<td>1h → 7h</td>
-<td>SIG ke base</td>
-</tr>
-<tr>
-<td>R2 10kΩ</td>
-<td>7j → 11j</td>
-<td>base ke GND (pastikan OFF)</td>
-</tr>
-<tr>
-<td>Jumper merah</td>
-<td>2c → 16c</td>
-<td>5V masuk → 5V keluar</td>
-</tr>
-<tr>
-<td>Jumper hitam</td>
-<td>2g → 11g, 6i → 11i, 11f → 16f</td>
-<td>lajur 11 = GND</td>
-</tr>
-<tr>
-<td>Jumper hijau</td>
-<td>8h → 15h</td>
-<td>collector → OUT</td>
+<td>1g → 7g</td>
+<td>GPIO26 ke base</td>
 </tr>
 </tbody>
 </table></div>
+<p>Tiada jumper diperlukan: lajur 6 (bawah) = GND, lajur 8 (bawah) = collector, lajur 16 (atas) = 5V.</p>
 </li>
 <li>
-<p>Sambung wayar: D26 S → <strong>1j</strong>, D26 G → <strong>2j</strong>, <strong>blok kuasa 5V</strong> → <strong>2a</strong> (bukan baris V). Ke relay: <strong>16a</strong> → VCC, <strong>15j</strong> → IN1, <strong>16j</strong> → GND. Uji dahulu: IN1 disentuh ke GND → klik = aktif LOW. GPIO26 HIGH = relay ON.</p>
+<p>Sambung wayar: D26 S → <strong>1h</strong>, D26 G → <strong>6i</strong>, <strong>blok kuasa 5V</strong> → <strong>16c</strong> (bukan baris V). Ke relay: <strong>16a</strong> → VCC, <strong>8j</strong> → IN1, <strong>6j</strong> → GND. Uji dahulu: IN1 disentuh ke GND → klik = aktif LOW. GPIO26 HIGH = relay ON.</p>
 </li>
 <li>Uji relay dahulu <strong>tanpa pam</strong> (kad K08) — dengar bunyi klik.</li>
 <li>Cabut USB. Adapter 5V (+) → relay COM; relay NO → pam merah; pam hitam → adapter (−).</li>
